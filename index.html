@@ -130,9 +130,9 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <span class="text-[11px] font-semibold text-slate-400 flex items-center gap-1.5">
                 <i data-lucide="bookmark" class="w-3.5 h-3.5 text-cyan-400"></i>
-                Locales frecuentes (toca para seleccionar):
+                Locales frecuentes (desliza y toca para seleccionar):
               </span>
-              <input type="text" id="store-catalog-search" oninput="renderStoreCatalogBar()" placeholder="Filtrar catálogo..." class="bg-obsidian-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 sm:w-52" />
+              <input type="text" id="store-catalog-search" spellcheck="true" autocorrect="on" autocapitalize="sentences" oninput="renderStoreCatalogBar()" placeholder="Filtrar catálogo..." class="bg-obsidian-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 sm:w-52" />
             </div>
             <div id="store-catalog-slider" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
           </div>
@@ -140,13 +140,13 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
             <div class="lg:col-span-4">
               <label class="block text-xs font-medium text-slate-300 mb-1.5">Local / Tienda *</label>
-              <input type="text" id="visit-store" list="stores-datalist" required oninput="renderStoreCatalogBar()" placeholder="Ej: Local Easton / Metro Manquehue" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
+              <input type="text" id="visit-store" list="stores-datalist" spellcheck="true" autocorrect="on" autocapitalize="words" required oninput="renderStoreCatalogBar()" placeholder="Ej: Local Easton / Metro Manquehue" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
               <datalist id="stores-datalist"></datalist>
             </div>
 
             <div class="lg:col-span-3">
               <label class="block text-xs font-medium text-slate-300 mb-1.5">N° Orden de Trabajo (OT)</label>
-              <input type="text" id="visit-ot" placeholder="OT-20261202-001" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-cyan-300 font-semibold placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
+              <input type="text" id="visit-ot" spellcheck="false" autocorrect="off" autocapitalize="characters" placeholder="OT-20261202-001" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-cyan-300 font-semibold placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
             </div>
 
             <div class="lg:col-span-2">
@@ -166,12 +166,8 @@
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Estado General del Local al Retirarse</label>
-            <select id="visit-status" class="w-full sm:max-w-md bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-cyan-500">
-              <option value="Local 100% Operativo">Local 100% Operativo</option>
-              <option value="Operativo con Observaciones">Operativo con Observaciones</option>
-              <option value="Requiere Seguimiento Urgente">Requiere Seguimiento Urgente</option>
-            </select>
+            <label class="block text-xs font-medium text-slate-300 mb-1.5">Observación del local</label>
+            <input type="text" id="store-observation" spellcheck="true" autocorrect="on" autocapitalize="sentences" placeholder="Ej: Local ordenado, sin cortes de suministro al retirarse..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
           </div>
         </div>
 
@@ -194,7 +190,7 @@
 
           <div>
             <label class="block text-xs font-medium text-slate-300 mb-1.5">Observaciones de Iluminación</label>
-            <input type="text" id="lighting-notes" placeholder="Ej: Se revisan circuitos y se normaliza encendido en sala..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+            <input type="text" id="lighting-notes" spellcheck="true" autocorrect="on" autocapitalize="sentences" placeholder="Ej: Se revisan circuitos y se normaliza encendido en sala..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
           </div>
         </div>
 
@@ -243,7 +239,7 @@
 
           <div>
             <label class="block text-xs font-medium text-slate-300 mb-1.5">Detalle Caluga Exterior</label>
-            <input type="text" id="caluga-notes" placeholder="Ej: Limpieza interior, sellado y cambio de fuente 12V..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
+            <input type="text" id="caluga-notes" spellcheck="true" autocorrect="on" autocapitalize="sentences" placeholder="Ej: Limpieza interior, sellado y cambio de fuente 12V..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
           </div>
         </div>
 
@@ -266,7 +262,7 @@
 
           <div>
             <label class="block text-xs font-medium text-slate-300 mb-1.5">Observaciones Enchufes / Tablero</label>
-            <input type="text" id="outlets-notes" placeholder="Ej: Se reaprietan bornes en tablero y se normaliza punto de caja..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500" />
+            <input type="text" id="outlets-notes" spellcheck="true" autocorrect="on" autocapitalize="sentences" placeholder="Ej: Se reaprietan bornes en tablero y se normaliza punto de caja..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500" />
           </div>
         </div>
 
@@ -295,7 +291,44 @@
 
           <div>
             <label class="block text-xs font-medium text-slate-300 mb-1.5">Observaciones Generales Gasfitería</label>
-            <input type="text" id="plumbing-notes" placeholder="Ej: Sin filtraciones tras prueba hidráulica..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-teal-500" />
+            <input type="text" id="plumbing-notes" spellcheck="true" autocorrect="on" autocapitalize="sentences" placeholder="Ej: Sin filtraciones tras prueba hidráulica..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-teal-500" />
+          </div>
+        </div>
+
+        <!-- 5B. Carpintería Básica -->
+        <div class="bg-obsidian-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div class="flex items-center gap-2.5">
+              <div class="p-2 rounded-lg bg-amber-600/15 text-amber-400">
+                <i data-lucide="hammer" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-white text-sm sm:text-base">Carpintería Básica</h3>
+                <p class="text-xs text-slate-400">Ajustes simples de puertas, bisagras, cerraduras y muebles</p>
+              </div>
+            </div>
+            <button type="button" onclick="addCarpentryItem()" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Agregar Ítem</span>
+            </button>
+          </div>
+
+          <div class="bg-obsidian-950 border border-slate-800/90 rounded-xl p-2.5 space-y-1.5">
+            <span class="text-[11px] font-semibold text-slate-400 flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
+              Atajos rápidos de carpintería (desliza y toca para añadir):
+            </span>
+            <div id="carpentry-quick-slider" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+          </div>
+
+          <div id="carpentry-list" class="space-y-3"></div>
+          <div id="carpentry-empty" class="text-center py-4 text-xs text-slate-500 border border-dashed border-slate-800 rounded-xl">
+            Sin trabajos de carpintería agregados. Toca un atajo o pulsa "Agregar Ítem".
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1.5">Observaciones Generales Carpintería</label>
+            <input type="text" id="carpentry-notes" spellcheck="true" autocorrect="on" autocapitalize="sentences" placeholder="Ej: Puerta de acceso cierra sin roce y bisagras apretadas..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
           </div>
         </div>
 
@@ -357,12 +390,12 @@
 
             <div class="md:col-span-4">
               <label class="block text-xs font-medium text-slate-300 mb-1.5">Detalle / Vencimiento</label>
-              <input type="text" id="ext-notes" placeholder="Ej: PQS 6kg sala y CO2 tablero OK" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-rose-500" />
+              <input type="text" id="ext-notes" spellcheck="true" autocorrect="on" autocapitalize="sentences" placeholder="Ej: PQS 6kg sala y CO2 tablero OK" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-rose-500" />
             </div>
           </div>
         </div>
 
-        <!-- 8. Pendientes y Comentarios Adicionales -->
+        <!-- 8. Pendientes y Observación de Cierre -->
         <div class="bg-obsidian-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div class="flex items-center gap-2.5">
@@ -386,8 +419,8 @@
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Comentarios Adicionales / Nota Rápida (Opcional)</label>
-            <textarea id="extra-comments" rows="2" placeholder="Escribe aquí cualquier observación extra o detalle que falte..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-orange-500"></textarea>
+            <label class="block text-xs font-medium text-slate-300 mb-1.5">Observación de cierre (lo que faltó por completar)</label>
+            <textarea id="closing-observation" rows="2" spellcheck="true" autocorrect="on" autocapitalize="sentences" placeholder="Indica aquí lo que faltó realizar o quedó pendiente al cerrar la visita..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-orange-500"></textarea>
           </div>
         </div>
 
@@ -419,36 +452,51 @@
 
         <!-- 10. Recepción Conforme en Local -->
         <div class="bg-obsidian-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
-          <div class="flex items-center gap-2.5 border-b border-slate-800 pb-3">
-            <div class="p-2 rounded-lg bg-indigo-500/10 text-indigo-400">
-              <i data-lucide="user-check" class="w-5 h-5"></i>
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div class="flex items-center gap-2.5">
+              <div class="p-2 rounded-lg bg-indigo-500/10 text-indigo-400">
+                <i data-lucide="user-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-white text-sm sm:text-base">10. Recepción del Trabajo en Local</h3>
+                <p class="text-xs text-slate-400">Quién recibe y firma de conformidad</p>
+              </div>
             </div>
-            <div>
-              <h3 class="font-semibold text-white text-sm sm:text-base">10. Recepción del Trabajo en Local</h3>
-              <p class="text-xs text-slate-400">Quién recibe y firma de conformidad</p>
-            </div>
+            <span id="saved-receivers-hint" class="text-[11px] text-indigo-400 font-medium">0 receptor(es)</span>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div class="space-y-3">
               <div>
                 <label class="block text-xs font-medium text-slate-300 mb-1.5">Nombre de Quien Recibe *</label>
-                <input type="text" id="rec-name" required placeholder="Ej: Luisa" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+                <input type="text" id="rec-name" list="receivers-datalist" spellcheck="true" autocorrect="on" autocapitalize="words" autocomplete="off" required oninput="onReceiverInput(this.value)" placeholder="Escribe o elige un receptor..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+                <datalist id="receivers-datalist"></datalist>
+
+                <div class="mt-2 bg-obsidian-950 border border-slate-800/90 rounded-xl p-2.5 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-semibold text-slate-400 flex items-center gap-1.5">
+                      <i data-lucide="users" class="w-3.5 h-3.5 text-indigo-400"></i>
+                      Receptores frecuentes (desliza y toca):
+                    </span>
+                    <span id="receiver-autocomplete-hint" class="text-[11px] text-indigo-300 truncate"></span>
+                  </div>
+                  <div id="receiver-catalog-slider" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+                </div>
               </div>
 
               <div>
                 <label class="block text-xs font-medium text-slate-300 mb-1.5">Cargo / Rol</label>
                 <select id="rec-role" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-indigo-500">
-                  <option value="Asesor Local">Asesor Local</option>
-                  <option value="Jefe(a) de Tienda">Jefe(a) de Tienda</option>
+                  <option value="Jefe(a) de Local" selected>Jefe(a) de Local</option>
                   <option value="Encargado(a) de Turno">Encargado(a) de Turno</option>
+                  <option value="Asesor Local">Asesor Local</option>
                   <option value="Supervisor(a) Zonal">Supervisor(a) Zonal</option>
                 </select>
               </div>
 
               <div>
                 <label class="block text-xs font-medium text-slate-300 mb-1.5">Observación de Recepción</label>
-                <input type="text" id="rec-notes" value="Conforme con los trabajos realizados en tienda." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-indigo-500" />
+                <input type="text" id="rec-notes" spellcheck="true" autocorrect="on" autocapitalize="sentences" value="Conforme con los trabajos realizados en tienda." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-indigo-500" />
               </div>
             </div>
 
@@ -471,7 +519,7 @@
 
         <div class="bg-obsidian-900 border border-slate-700 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div class="text-xs text-slate-400">
-            Al guardar, se asigna el correlativo de <strong class="text-white">OT</strong>, se cataloga el local, se sincroniza en <strong class="text-cyan-300">Firebase</strong> y se abre el <strong class="text-white">Informe</strong>.
+            Al guardar, se asigna el correlativo de <strong class="text-white">OT</strong>, se catalogan el local y receptor, se sincroniza en <strong class="text-cyan-300">Firebase</strong> y se abre el <strong class="text-white">Informe</strong>.
           </div>
           <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg">
             <i data-lucide="save" class="w-4 h-4"></i>
@@ -537,15 +585,15 @@
         <div class="flex flex-col md:flex-row gap-3 pt-1 border-t border-slate-800/80">
           <div class="relative flex-1">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
-            <input type="text" id="history-search" oninput="renderHistory()" placeholder="Buscar por OT, local, sifón, llave, extintor, hussmann o ventus..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl pl-10 pr-4 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" />
+            <input type="text" id="history-search" spellcheck="true" autocorrect="on" oninput="renderHistory()" placeholder="Buscar por OT, local, sifón, carpintería, extintor, hussmann o ventus..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl pl-10 pr-4 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" />
           </div>
           <select id="history-store-filter" onchange="renderHistory()" class="bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-blue-500">
             <option value="ALL">Todos los locales</option>
           </select>
           <select id="history-filter" onchange="renderHistory()" class="bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-blue-500">
             <option value="ALL">Todos los estados</option>
-            <option value="PENDING">Solo con pendientes</option>
-            <option value="OPERATIONAL">100% Operativos</option>
+            <option value="PENDING">Solo con pendientes / cierre</option>
+            <option value="WITH_OBS">Con observación del local</option>
           </select>
         </div>
       </div>
@@ -661,7 +709,7 @@
             </div>
           </div>
 
-          <textarea id="whatsapp-preview-box" rows="9" oninput="customWhatsAppText = this.value" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl p-3 text-xs text-slate-200 leading-relaxed focus:outline-none focus:border-emerald-500"></textarea>
+          <textarea id="whatsapp-preview-box" rows="9" spellcheck="true" autocorrect="on" autocapitalize="sentences" oninput="customWhatsAppText = this.value" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl p-3 text-xs text-slate-200 leading-relaxed focus:outline-none focus:border-emerald-500"></textarea>
         </div>
       </div>
 
@@ -686,13 +734,13 @@
 
   </main>
 
-  <!-- ==================== MODAL: RESPALDO Y LOCALES GUARDADOS ==================== -->
+  <!-- ==================== MODAL: RESPALDO Y LOCALES / RECEPTORES ==================== -->
   <div id="backup-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-obsidian-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div class="flex items-center gap-2.5">
           <i data-lucide="database-backup" class="w-5 h-5 text-cyan-400"></i>
-          <h3 class="font-bold text-white text-base">Respaldo Firebase, Local y Locales</h3>
+          <h3 class="font-bold text-white text-base">Respaldo Firebase, Local y Catálogos</h3>
         </div>
         <button onclick="closeBackupModal()" class="text-slate-400 hover:text-white p-1">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -725,7 +773,15 @@
           <span class="text-xs font-semibold text-slate-200">Catálogo de Locales</span>
           <span id="modal-stores-count" class="text-[11px] text-cyan-400">0 locales</span>
         </div>
-        <div id="modal-stores-list" class="max-h-48 overflow-y-auto space-y-1.5 pr-1"></div>
+        <div id="modal-stores-list" class="max-h-36 overflow-y-auto space-y-1.5 pr-1"></div>
+      </div>
+
+      <div class="space-y-2 border-t border-slate-800 pt-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-200">Receptores Frecuentes</span>
+          <span id="modal-receivers-count" class="text-[11px] text-indigo-400">0 receptores</span>
+        </div>
+        <div id="modal-receivers-list" class="max-h-32 overflow-y-auto space-y-1.5 pr-1"></div>
       </div>
 
       <div class="flex justify-end pt-2">
@@ -775,7 +831,7 @@
       }
     }
 
-    function storeDocId(name) {
+    function docSlugId(name) {
       return encodeURIComponent(String(name || '').trim().toLowerCase());
     }
 
@@ -865,7 +921,7 @@
       const clean = (storeName || '').trim();
       if (!cloudReady || !db || !clean) return false;
       try {
-        await setDoc(doc(db, 'stores', storeDocId(clean)), {
+        await setDoc(doc(db, 'stores', docSlugId(clean)), {
           name: clean,
           updatedAt: Date.now()
         });
@@ -881,7 +937,7 @@
     window.deleteStoreFromCloud = async function(storeName) {
       if (!cloudReady || !db || !storeName) return false;
       try {
-        await deleteDoc(doc(db, 'stores', storeDocId(storeName)));
+        await deleteDoc(doc(db, 'stores', docSlugId(storeName)));
         return true;
       } catch (err) {
         console.error('Error borrando local en Firestore:', err);
@@ -889,7 +945,35 @@
       }
     };
 
-    window.syncAllLocalToCloud = async function(storesArr, visitsArr) {
+    window.syncReceiverToCloud = async function(receiverObj) {
+      const cleanName = (receiverObj?.name || '').trim();
+      if (!cloudReady || !db || !cleanName) return false;
+      try {
+        await setDoc(doc(db, 'receivers', docSlugId(cleanName)), {
+          name: cleanName,
+          role: receiverObj?.role || 'Jefe(a) de Local',
+          updatedAt: Date.now()
+        });
+        setCloudBadge('ok', 'Firebase sincronizado');
+        return true;
+      } catch (err) {
+        console.error('Error guardando receptor en Firestore:', err);
+        return false;
+      }
+    };
+
+    window.deleteReceiverFromCloud = async function(receiverName) {
+      if (!cloudReady || !db || !receiverName) return false;
+      try {
+        await deleteDoc(doc(db, 'receivers', docSlugId(receiverName)));
+        return true;
+      } catch (err) {
+        console.error('Error borrando receptor en Firestore:', err);
+        return false;
+      }
+    };
+
+    window.syncAllLocalToCloud = async function(storesArr, visitsArr, receiversArr = []) {
       if (!cloudReady || !db) {
         return { ok: 0, fail: 0 };
       }
@@ -897,6 +981,10 @@
       let fail = 0;
       for (const s of (storesArr || [])) {
         const res = await window.syncStoreToCloud(s);
+        if (res) ok++; else fail++;
+      }
+      for (const r of (receiversArr || [])) {
+        const res = await window.syncReceiverToCloud(r);
         if (res) ok++; else fail++;
       }
       for (const v of (visitsArr || [])) {
@@ -921,9 +1009,10 @@
         clearTimeout(watchdog);
         setCloudBadge('ok', 'Firebase conectado');
 
-        const [storesSnap, visitsSnap] = await Promise.all([
+        const [storesSnap, visitsSnap, receiversSnap] = await Promise.all([
           getDocs(collection(db, 'stores')),
-          getDocs(collection(db, 'visits'))
+          getDocs(collection(db, 'visits')),
+          getDocs(collection(db, 'receivers')).catch(() => null)
         ]);
 
         const cloudStores = [];
@@ -933,6 +1022,15 @@
         });
         cloudStores.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
 
+        const cloudReceivers = [];
+        if (receiversSnap) {
+          receiversSnap.forEach(d => {
+            const data = d.data();
+            if (data?.name) cloudReceivers.push({ name: data.name, role: data.role || 'Jefe(a) de Local', updatedAt: data.updatedAt || 0 });
+          });
+          cloudReceivers.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        }
+
         const cloudVisits = [];
         visitsSnap.forEach(d => {
           const data = d.data();
@@ -940,20 +1038,23 @@
         });
         cloudVisits.sort((a, b) => String(b.id).localeCompare(String(a.id)));
 
-        if (cloudStores.length > 0 || cloudVisits.length > 0) {
-          window.applyCloudData(cloudStores.map(x => x.name), cloudVisits);
+        if (cloudStores.length > 0 || cloudVisits.length > 0 || cloudReceivers.length > 0) {
+          window.applyCloudData(cloudStores.map(x => x.name), cloudVisits, cloudReceivers);
         }
 
         const localStores = window.getLocalStores ? window.getLocalStores() : [];
         const localVisits = window.getLocalVisits ? window.getLocalVisits() : [];
+        const localReceivers = window.getLocalReceivers ? window.getLocalReceivers() : [];
         const cloudVisitIds = new Set(cloudVisits.map(v => v.id));
         const cloudStoreNames = new Set(cloudStores.map(s => s.name.toLowerCase()));
+        const cloudReceiverNames = new Set(cloudReceivers.map(r => r.name.toLowerCase()));
 
         const missingStores = localStores.filter(s => !cloudStoreNames.has(String(s).toLowerCase()));
+        const missingReceivers = localReceivers.filter(r => !cloudReceiverNames.has(String(r.name).toLowerCase()));
         const missingVisits = localVisits.filter(v => !cloudVisitIds.has(v.id));
 
-        if (missingStores.length > 0 || missingVisits.length > 0) {
-          await window.syncAllLocalToCloud(missingStores, missingVisits);
+        if (missingStores.length > 0 || missingReceivers.length > 0 || missingVisits.length > 0) {
+          await window.syncAllLocalToCloud(missingStores, missingVisits, missingReceivers);
         }
 
         initialSyncDone = true;
@@ -980,6 +1081,14 @@
         }, (err) => {
           console.error('Error en listener stores:', err);
         });
+
+        onSnapshot(collection(db, 'receivers'), (snap) => {
+          if (!initialSyncDone) return;
+          const liveReceivers = [];
+          snap.forEach(d => { if (d.data()?.name) liveReceivers.push(d.data()); });
+          liveReceivers.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+          window.replaceReceiversFromCloud(liveReceivers);
+        }, () => {});
       } catch (err) {
         clearTimeout(watchdog);
         console.error('Error conectando a Firestore:', err);
@@ -1023,15 +1132,26 @@
       'Otro Gasfitería'
     ];
 
+    const CARPENTRY_QUICK_ITEMS = [
+      { tipo: 'Ajuste de puerta', detalle: 'Regulación de cierre y roce' },
+      { tipo: 'Bisagra', detalle: 'Cambio o apriete de bisagra' },
+      { tipo: 'Cerradura / Picaporte', detalle: 'Ajuste o cambio de pestillo' },
+      { tipo: 'Zócalo / Guardapolvo', detalle: 'Fijación o ajuste de zócalo' },
+      { tipo: 'Repisa / Mueble', detalle: 'Nivelación o fijación de soporte' }
+    ];
+
     const STORAGE_KEY = 'MantencionProEDX_Visits_PERMANENT';
     const STORES_KEY = 'MantencionProEDX_Stores_PERMANENT';
+    const RECEIVERS_KEY = 'MantencionProEDX_Receivers_PERMANENT';
     const IDB_NAME = 'MantencionProEDX_IDB';
     const IDB_VERSION = 1;
     const IDB_STORE = 'visits';
 
     let visits = [];
     let savedStores = [];
+    let savedReceivers = [];
     let plumbingItems = [];
+    let carpentryItems = [];
     let coldItems = [];
     let pendingItems = [];
     let photoItems = [];
@@ -1148,9 +1268,11 @@
 
     window.getLocalStores = () => savedStores;
     window.getLocalVisits = () => visits;
+    window.getLocalReceivers = () => savedReceivers;
 
     function refreshAllViewsAfterCloudChange() {
       syncStoresUI();
+      syncReceiversUI();
       updateHistoryBadge();
       if (!document.getElementById('view-history').classList.contains('hidden')) {
         renderHistory();
@@ -1175,7 +1297,7 @@
       }
     }
 
-    window.applyCloudData = function(cloudStores, cloudVisits) {
+    window.applyCloudData = function(cloudStores, cloudVisits, cloudReceivers = []) {
       if (Array.isArray(cloudStores) && cloudStores.length > 0) {
         const mergedStores = [...cloudStores];
         savedStores.forEach(s => {
@@ -1185,6 +1307,17 @@
         });
         savedStores = mergedStores;
         localStorage.setItem(STORES_KEY, JSON.stringify(savedStores));
+      }
+
+      if (Array.isArray(cloudReceivers) && cloudReceivers.length > 0) {
+        const mergedRec = [...cloudReceivers];
+        savedReceivers.forEach(r => {
+          if (!mergedRec.some(cr => cr.name.toLowerCase() === r.name.toLowerCase())) {
+            mergedRec.push(r);
+          }
+        });
+        savedReceivers = mergedRec;
+        localStorage.setItem(RECEIVERS_KEY, JSON.stringify(savedReceivers));
       }
 
       if (Array.isArray(cloudVisits) && cloudVisits.length > 0) {
@@ -1211,8 +1344,12 @@
         if (v.store && !savedStores.some(s => s.toLowerCase() === v.store.toLowerCase())) {
           savedStores.unshift(v.store);
         }
+        if (v.reception?.name && !savedReceivers.some(r => r.name.toLowerCase() === v.reception.name.toLowerCase())) {
+          savedReceivers.unshift({ name: v.reception.name, role: v.reception.role || 'Jefe(a) de Local' });
+        }
       });
       localStorage.setItem(STORES_KEY, JSON.stringify(savedStores));
+      localStorage.setItem(RECEIVERS_KEY, JSON.stringify(savedReceivers));
       refreshAllViewsAfterCloudChange();
     };
 
@@ -1238,8 +1375,12 @@
         if (v.store && !savedStores.some(s => s.toLowerCase() === v.store.toLowerCase())) {
           savedStores.unshift(v.store);
         }
+        if (v.reception?.name && !savedReceivers.some(r => r.name.toLowerCase() === v.reception.name.toLowerCase())) {
+          savedReceivers.unshift({ name: v.reception.name, role: v.reception.role || 'Jefe(a) de Local' });
+        }
       });
       localStorage.setItem(STORES_KEY, JSON.stringify(savedStores));
+      localStorage.setItem(RECEIVERS_KEY, JSON.stringify(savedReceivers));
       refreshAllViewsAfterCloudChange();
     };
 
@@ -1254,13 +1395,21 @@
       refreshAllViewsAfterCloudChange();
     };
 
+    window.replaceReceiversFromCloud = function(liveReceivers) {
+      savedReceivers = liveReceivers || [];
+      localStorage.setItem(RECEIVERS_KEY, JSON.stringify(savedReceivers));
+      syncReceiversUI();
+    };
+
     document.addEventListener('DOMContentLoaded', () => {
       const today = new Date().toISOString().split('T')[0];
       document.getElementById('visit-date').value = today;
       renderLightingCatalog();
       renderOutletsCatalog();
+      renderCarpentryQuickSlider();
       initSignaturePad();
       loadStores();
+      loadReceivers();
       loadVisits();
       document.getElementById('visit-ot').value = generateNextOT(today);
 
@@ -1355,7 +1504,7 @@
       savedStores = savedStores.filter(s => s !== storeName);
       localStorage.setItem(STORES_KEY, JSON.stringify(savedStores));
       syncStoresUI();
-      renderBackupModalStores();
+      renderBackupModalCatalogs();
       showToast('Local quitado del catálogo');
       if (window.deleteStoreFromCloud) window.deleteStoreFromCloud(storeName);
     }
@@ -1364,6 +1513,106 @@
       document.getElementById('visit-store').value = name;
       renderStoreCatalogBar();
       showToast(`Local seleccionado: ${name}`);
+    }
+
+    function loadReceivers() {
+      const raw = localStorage.getItem(RECEIVERS_KEY);
+      savedReceivers = raw ? JSON.parse(raw) : [];
+      syncReceiversUI();
+    }
+
+    function registerReceiverAuto(name, role = 'Jefe(a) de Local') {
+      const clean = (name || '').trim();
+      if (!clean) return;
+      const cleanRole = (role || 'Jefe(a) de Local').trim();
+      const existingIdx = savedReceivers.findIndex(r => r.name.toLowerCase() === clean.toLowerCase());
+      if (existingIdx !== -1) savedReceivers.splice(existingIdx, 1);
+      const entry = { name: clean, role: cleanRole };
+      savedReceivers.unshift(entry);
+      localStorage.setItem(RECEIVERS_KEY, JSON.stringify(savedReceivers));
+      syncReceiversUI();
+      if (window.syncReceiverToCloud) window.syncReceiverToCloud(entry);
+    }
+
+    function deleteSavedReceiver(name) {
+      savedReceivers = savedReceivers.filter(r => r.name.toLowerCase() !== String(name).toLowerCase());
+      localStorage.setItem(RECEIVERS_KEY, JSON.stringify(savedReceivers));
+      syncReceiversUI();
+      renderBackupModalCatalogs();
+      showToast('Receptor quitado del catálogo');
+      if (window.deleteReceiverFromCloud) window.deleteReceiverFromCloud(name);
+    }
+
+    function selectReceiverChip(name, role = '') {
+      const input = document.getElementById('rec-name');
+      if (input) input.value = name;
+      if (role) {
+        const roleSel = document.getElementById('rec-role');
+        if (roleSel && [...roleSel.options].some(o => o.value === role)) {
+          roleSel.value = role;
+        }
+      }
+      renderReceiverCatalogSlider();
+      showToast(`Receptor seleccionado: ${name}`);
+    }
+
+    function onReceiverInput(val) {
+      const q = (val || '').trim().toLowerCase();
+      const hint = document.getElementById('receiver-autocomplete-hint');
+      if (!hint) return;
+      if (!q) {
+        hint.textContent = '';
+        renderReceiverCatalogSlider();
+        return;
+      }
+      const match = savedReceivers.find(r => r.name.toLowerCase().startsWith(q)) ||
+                    savedReceivers.find(r => r.name.toLowerCase().includes(q));
+      hint.textContent = match && match.name.toLowerCase() !== q ? `Sugerencia: ${match.name}` : '';
+      renderReceiverCatalogSlider();
+    }
+
+    function renderReceiverCatalogSlider() {
+      const slider = document.getElementById('receiver-catalog-slider');
+      if (!slider) return;
+      const q = (document.getElementById('rec-name')?.value || '').trim().toLowerCase();
+      const filtered = q
+        ? [...savedReceivers].sort((a, b) => {
+            const aMatch = a.name.toLowerCase().includes(q) ? 0 : 1;
+            const bMatch = b.name.toLowerCase().includes(q) ? 0 : 1;
+            return aMatch - bMatch;
+          })
+        : savedReceivers;
+
+      if (filtered.length === 0) {
+        slider.innerHTML = `<span class="text-xs text-slate-500 py-1">Escribe un nombre y guarda la visita para agregarlo a la barra deslizante.</span>`;
+        return;
+      }
+
+      slider.innerHTML = filtered.map(rec => {
+        const isSelected = q === rec.name.toLowerCase();
+        return `
+          <button type="button" onclick="selectReceiverChip('${escapeHtml(rec.name).replace(/'/g, "\\'")}', '${escapeHtml(rec.role || '').replace(/'/g, "\\'")}')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium border transition-all flex items-center gap-1.5 ${
+            isSelected
+              ? 'bg-indigo-600/30 border-indigo-400 text-indigo-200 shadow'
+              : 'bg-obsidian-900 hover:bg-obsidian-800 border-slate-700 text-slate-200'
+          }">
+            <i data-lucide="user" class="w-3.5 h-3.5 text-indigo-400 shrink-0"></i>
+            <span>${escapeHtml(rec.name)}</span>
+            ${rec.role ? `<span class="text-[10px] px-1.5 py-0.2 rounded bg-slate-800 text-slate-400">${escapeHtml(rec.role)}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function syncReceiversUI() {
+      const datalist = document.getElementById('receivers-datalist');
+      if (datalist) {
+        datalist.innerHTML = savedReceivers.map(r => `<option value="${escapeHtml(r.name)}"></option>`).join('');
+      }
+      const hint = document.getElementById('saved-receivers-hint');
+      if (hint) hint.textContent = `${savedReceivers.length} receptor(es)`;
+      renderReceiverCatalogSlider();
     }
 
     function filterHistoryBySlider(storeName) {
@@ -1492,7 +1741,7 @@
               <button type="button" onclick="adjustCatalogQty('${item.id}', 1, 'lighting')" class="w-8 h-8 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold">+</button>
             </div>
           </div>
-          <input type="text" id="loc-${item.id}" placeholder="${item.placeholder}" class="w-full bg-obsidian-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+          <input type="text" id="loc-${item.id}" spellcheck="true" autocorrect="on" autocapitalize="sentences" placeholder="${item.placeholder}" class="w-full bg-obsidian-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-500" />
         </div>
       `).join('');
     }
@@ -1515,7 +1764,7 @@
               <option value="Sobrepuesto" ${item.defaultMount === 'Sobrepuesto' ? 'selected' : ''}>Sobrepuesto</option>
               <option value="Volante" ${item.defaultMount === 'Volante' ? 'selected' : ''}>Volante</option>
             </select>
-            <input type="text" id="loc-${item.id}" placeholder="Sector (ej: Horno / Caja 1)" class="bg-obsidian-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-purple-500" />
+            <input type="text" id="loc-${item.id}" spellcheck="true" autocorrect="on" autocapitalize="sentences" placeholder="Sector (ej: Horno / Caja 1)" class="bg-obsidian-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-purple-500" />
           </div>
         </div>
       `).join('');
@@ -1593,8 +1842,70 @@
               ${PLUMBING_TYPES.map(t => `<option value="${t}" ${item.tipo === t ? 'selected' : ''}>${t}</option>`).join('')}
             </select>
             <input type="number" min="1" value="${item.qty}" oninput="updatePlumbingField('${item.id}', 'qty', Math.max(1, parseInt(this.value, 10) || 1))" placeholder="Cant." class="lg:col-span-2 bg-obsidian-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-teal-500" />
-            <input type="text" value="${escapeHtml(item.sector)}" oninput="updatePlumbingField('${item.id}', 'sector', this.value)" placeholder="Sector (ej: Lavamanos)" class="lg:col-span-3 bg-obsidian-900 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-teal-500" />
-            <input type="text" value="${escapeHtml(item.detalle)}" oninput="updatePlumbingField('${item.id}', 'detalle', this.value)" placeholder="Detalle (ej: Cambio por filtración)" class="lg:col-span-4 bg-obsidian-900 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-teal-500" />
+            <input type="text" value="${escapeHtml(item.sector)}" spellcheck="true" autocorrect="on" autocapitalize="sentences" oninput="updatePlumbingField('${item.id}', 'sector', this.value)" placeholder="Sector (ej: Lavamanos)" class="lg:col-span-3 bg-obsidian-900 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-teal-500" />
+            <input type="text" value="${escapeHtml(item.detalle)}" spellcheck="true" autocorrect="on" autocapitalize="sentences" oninput="updatePlumbingField('${item.id}', 'detalle', this.value)" placeholder="Detalle (ej: Cambio por filtración)" class="lg:col-span-4 bg-obsidian-900 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-teal-500" />
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function renderCarpentryQuickSlider() {
+      const slider = document.getElementById('carpentry-quick-slider');
+      if (!slider) return;
+      slider.innerHTML = CARPENTRY_QUICK_ITEMS.map(q => `
+        <button type="button" onclick="addCarpentryItem({ tipo: '${q.tipo.replace(/'/g, "\\'")}', qty: 1, sector: '', detalle: '${q.detalle.replace(/'/g, "\\'")}' })" class="shrink-0 px-3 py-1.5 rounded-xl bg-obsidian-900 hover:bg-amber-600/20 border border-slate-700 hover:border-amber-500/60 text-xs font-medium text-amber-200 flex items-center gap-1.5 transition-all">
+          <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span>${escapeHtml(q.tipo)}</span>
+        </button>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function addCarpentryItem(data = null) {
+      carpentryItems.push({
+        id: data?.id || 'cp_' + Date.now() + Math.random().toString(36).slice(2, 6),
+        tipo: data?.tipo || 'Ajuste de puerta',
+        qty: data?.qty || 1,
+        sector: data?.sector || '',
+        detalle: data?.detalle || ''
+      });
+      renderCarpentryList();
+    }
+
+    function removeCarpentryItem(id) {
+      carpentryItems = carpentryItems.filter(c => c.id !== id);
+      renderCarpentryList();
+    }
+
+    function updateCarpentryField(id, field, value) {
+      const item = carpentryItems.find(c => c.id === id);
+      if (item) item[field] = value;
+    }
+
+    function renderCarpentryList() {
+      const container = document.getElementById('carpentry-list');
+      const empty = document.getElementById('carpentry-empty');
+      empty.classList.toggle('hidden', carpentryItems.length > 0);
+
+      const typeOptions = CARPENTRY_QUICK_ITEMS.map(x => x.tipo);
+
+      container.innerHTML = carpentryItems.map((item, idx) => `
+        <div class="bg-obsidian-950 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Ítem Carpintería #${idx + 1}</span>
+            <button type="button" onclick="removeCarpentryItem('${item.id}')" class="text-xs text-rose-400 hover:text-rose-300 flex items-center gap-1">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Quitar
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5">
+            <select onchange="updateCarpentryField('${item.id}', 'tipo', this.value)" class="lg:col-span-3 bg-obsidian-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500">
+              ${typeOptions.map(t => `<option value="${t}" ${item.tipo === t ? 'selected' : ''}>${t}</option>`).join('')}
+              ${!typeOptions.includes(item.tipo) ? `<option value="${escapeHtml(item.tipo)}" selected>${escapeHtml(item.tipo)}</option>` : ''}
+            </select>
+            <input type="number" min="1" value="${item.qty}" oninput="updateCarpentryField('${item.id}', 'qty', Math.max(1, parseInt(this.value, 10) || 1))" placeholder="Cant." class="lg:col-span-2 bg-obsidian-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500" />
+            <input type="text" value="${escapeHtml(item.sector)}" spellcheck="true" autocorrect="on" autocapitalize="sentences" oninput="updateCarpentryField('${item.id}', 'sector', this.value)" placeholder="Sector (ej: Puerta bodega)" class="lg:col-span-3 bg-obsidian-900 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+            <input type="text" value="${escapeHtml(item.detalle)}" spellcheck="true" autocorrect="on" autocapitalize="sentences" oninput="updateCarpentryField('${item.id}', 'detalle', this.value)" placeholder="Detalle (ej: Ajuste de bisagra)" class="lg:col-span-4 bg-obsidian-900 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
           </div>
         </div>
       `).join('');
@@ -1643,8 +1954,8 @@
               <option value="Hussmann" ${item.brand === 'Hussmann' ? 'selected' : ''}>Hussmann</option>
               <option value="Ventus y Hussmann" ${item.brand === 'Ventus y Hussmann' ? 'selected' : ''}>Ventus y Hussmann</option>
             </select>
-            <input type="text" value="${escapeHtml(item.equipo)}" oninput="updateColdField('${item.id}', 'equipo', this.value)" placeholder="Ubicación / Mueble (ej: Mural Lácteos)" class="md:col-span-4 bg-obsidian-900 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
-            <input type="text" value="${escapeHtml(item.notas)}" oninput="updateColdField('${item.id}', 'notas', this.value)" placeholder="Observación (ej: Limpieza condensador, temp 3°C)" class="md:col-span-5 bg-obsidian-900 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+            <input type="text" value="${escapeHtml(item.equipo)}" spellcheck="true" autocorrect="on" autocapitalize="sentences" oninput="updateColdField('${item.id}', 'equipo', this.value)" placeholder="Ubicación / Mueble (ej: Mural Lácteos)" class="md:col-span-4 bg-obsidian-900 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+            <input type="text" value="${escapeHtml(item.notas)}" spellcheck="true" autocorrect="on" autocapitalize="sentences" oninput="updateColdField('${item.id}', 'notas', this.value)" placeholder="Observación (ej: Limpieza condensador, temp 3°C)" class="md:col-span-5 bg-obsidian-900 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
           </div>
           <div class="flex flex-wrap gap-4 text-xs text-slate-300">
             <label class="flex items-center gap-1.5 cursor-pointer">
@@ -1699,8 +2010,8 @@
             </button>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
-            <input type="text" value="${escapeHtml(item.descripcion)}" oninput="updatePendingField('${item.id}', 'descripcion', this.value)" placeholder="¿Qué falta hacer?" class="md:col-span-6 bg-obsidian-900 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-orange-500" />
-            <input type="text" value="${escapeHtml(item.material)}" oninput="updatePendingField('${item.id}', 'material', this.value)" placeholder="Material necesario" class="md:col-span-4 bg-obsidian-900 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-orange-500" />
+            <input type="text" value="${escapeHtml(item.descripcion)}" spellcheck="true" autocorrect="on" autocapitalize="sentences" oninput="updatePendingField('${item.id}', 'descripcion', this.value)" placeholder="¿Qué falta hacer?" class="md:col-span-6 bg-obsidian-900 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-orange-500" />
+            <input type="text" value="${escapeHtml(item.material)}" spellcheck="true" autocorrect="on" autocapitalize="sentences" oninput="updatePendingField('${item.id}', 'material', this.value)" placeholder="Material necesario" class="md:col-span-4 bg-obsidian-900 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-orange-500" />
             <select onchange="updatePendingField('${item.id}', 'prioridad', this.value)" class="md:col-span-2 bg-obsidian-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white focus:outline-none focus:border-orange-500">
               <option value="Alta" ${item.prioridad === 'Alta' ? 'selected' : ''}>Alta</option>
               <option value="Media" ${item.prioridad === 'Media' ? 'selected' : ''}>Media</option>
@@ -1822,7 +2133,7 @@
               <option value="Después" ${p.tag === 'Después' ? 'selected' : ''}>Después</option>
               <option value="Hallazgo / Pendiente" ${p.tag === 'Hallazgo / Pendiente' ? 'selected' : ''}>Hallazgo / Pendiente</option>
             </select>
-            <input type="text" value="${escapeHtml(p.caption)}" oninput="updatePhotoField('${p.id}', 'caption', this.value)" placeholder="Nota de la foto..." class="w-full bg-obsidian-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white placeholder-slate-500" />
+            <input type="text" value="${escapeHtml(p.caption)}" spellcheck="true" autocorrect="on" autocapitalize="sentences" oninput="updatePhotoField('${p.id}', 'caption', this.value)" placeholder="Nota de la foto..." class="w-full bg-obsidian-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white placeholder-slate-500" />
           </div>
         </div>
       `).join('');
@@ -1963,15 +2274,26 @@
         visits = JSON.parse(raw);
         visits.forEach(v => {
           if (!v.photoCount) v.photoCount = (v.photos || []).length || v.photosCloudOmitted || 0;
+          if (!v.storeObservation && v.status && v.status !== 'Local 100% Operativo') {
+            v.storeObservation = v.status;
+          }
+          if (!v.closingObservation && v.extraComments) {
+            v.closingObservation = v.extraComments;
+          }
           if (v.photos && v.photos.length > 0) {
             idbPutVisit(v);
           }
           if (v.store && !savedStores.some(s => s.toLowerCase() === v.store.toLowerCase())) {
             savedStores.push(v.store);
           }
+          if (v.reception?.name && !savedReceivers.some(r => r.name.toLowerCase() === v.reception.name.toLowerCase())) {
+            savedReceivers.push({ name: v.reception.name, role: v.reception.role || 'Jefe(a) de Local' });
+          }
         });
         localStorage.setItem(STORES_KEY, JSON.stringify(savedStores));
+        localStorage.setItem(RECEIVERS_KEY, JSON.stringify(savedReceivers));
         syncStoresUI();
+        syncReceiversUI();
         saveSlimVisitsToLocalStorage();
       } else {
         const today = new Date().toISOString().split('T')[0];
@@ -1983,7 +2305,7 @@
           date: today,
           savedAt: new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' }),
           type: 'Mantención Preventiva',
-          status: 'Operativo con Observaciones',
+          storeObservation: 'Local operativo al retirarse.',
           lighting: [],
           lightingNotes: '',
           caluga: { status: 'Cambio parcial de iluminación', cinta: 1, trafo: 1, notes: 'Limpieza y cambio de cinta.' },
@@ -1991,16 +2313,19 @@
           outletsNotes: '',
           plumbing: [{ id: 'pl1', tipo: 'Sifón', qty: 1, sector: 'Lavamanos', detalle: 'Cambio por filtración' }],
           plumbingNotes: '',
+          carpentry: [],
+          carpentryNotes: '',
           cold: [{ id: 'c1', brand: 'Ventus', equipo: 'Mural Lácteos', condensador: true, drenaje: true, temperatura: true, notas: 'Limpieza condensador OK' }],
           extinguishers: { status: 'Vigentes y con carga al día', qty: 0, notes: '' },
           pendings: [],
-          extraComments: '',
+          closingObservation: '',
           photos: [],
           photoCount: 0,
-          reception: { name: 'Nathalie Bavestrello', role: 'Jefe(a) de Tienda', notes: 'Conforme con los trabajos realizados en tienda.', signature: null }
+          reception: { name: 'Nathalie Bavestrello', role: 'Jefe(a) de Local', notes: 'Conforme con los trabajos realizados en tienda.', signature: null }
         }];
         persistVisits();
         registerStoreAuto('Local Easton');
+        registerReceiverAuto('Nathalie Bavestrello', 'Jefe(a) de Local');
       }
       updateHistoryBadge();
       hydrateVisitsFromIDB();
@@ -2029,6 +2354,8 @@
       const editingId = document.getElementById('editing-id').value;
       const storeName = document.getElementById('visit-store').value.trim();
       const visitDate = document.getElementById('visit-date').value;
+      const recName = document.getElementById('rec-name').value.trim();
+      const recRole = document.getElementById('rec-role').value;
       let otNumber = (document.getElementById('visit-ot').value || '').trim() || generateNextOT(visitDate);
       if (!storeName) return showToast('Ingresa el local', 'error');
 
@@ -2037,6 +2364,7 @@
       }
 
       registerStoreAuto(storeName);
+      if (recName) registerReceiverAuto(recName, recRole);
 
       const lighting = LIGHTING_CATALOG.map(item => ({
         id: item.id, name: item.name, unit: item.unit,
@@ -2058,7 +2386,7 @@
         date: visitDate,
         savedAt: new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' }),
         type: document.getElementById('visit-type').value,
-        status: document.getElementById('visit-status').value,
+        storeObservation: document.getElementById('store-observation').value.trim(),
         lighting,
         lightingNotes: document.getElementById('lighting-notes').value.trim(),
         caluga: {
@@ -2071,6 +2399,8 @@
         outletsNotes: document.getElementById('outlets-notes').value.trim(),
         plumbing: plumbingItems.filter(p => p.tipo || p.sector || p.detalle),
         plumbingNotes: document.getElementById('plumbing-notes').value.trim(),
+        carpentry: carpentryItems.filter(c => c.tipo || c.sector || c.detalle),
+        carpentryNotes: document.getElementById('carpentry-notes').value.trim(),
         cold: coldItems.filter(v => v.equipo.trim() || v.notas.trim() || v.brand),
         extinguishers: {
           status: document.getElementById('ext-status').value,
@@ -2078,12 +2408,12 @@
           notes: document.getElementById('ext-notes').value.trim()
         },
         pendings: pendingItems.filter(p => p.descripcion.trim()),
-        extraComments: document.getElementById('extra-comments').value.trim(),
+        closingObservation: document.getElementById('closing-observation').value.trim(),
         photos: [...photoItems],
         photoCount: photoItems.length,
         reception: {
-          name: document.getElementById('rec-name').value.trim(),
-          role: document.getElementById('rec-role').value,
+          name: recName,
+          role: recRole,
           notes: document.getElementById('rec-notes').value.trim(),
           signature: hasSignature ? sigCanvas.toDataURL('image/png') : null
         }
@@ -2118,8 +2448,12 @@
       const today = new Date().toISOString().split('T')[0];
       document.getElementById('visit-date').value = today;
       document.getElementById('visit-ot').value = generateNextOT(today);
+      document.getElementById('rec-role').value = 'Jefe(a) de Local';
       document.getElementById('rec-notes').value = 'Conforme con los trabajos realizados en tienda.';
-      document.getElementById('extra-comments').value = '';
+      document.getElementById('store-observation').value = '';
+      document.getElementById('closing-observation').value = '';
+      document.getElementById('carpentry-notes').value = '';
+      document.getElementById('receiver-autocomplete-hint').textContent = '';
 
       LIGHTING_CATALOG.forEach(item => {
         document.getElementById(`qty-${item.id}`).value = 0;
@@ -2133,14 +2467,17 @@
       });
 
       plumbingItems = [];
+      carpentryItems = [];
       coldItems = [];
       pendingItems = [];
       photoItems = [];
       renderPlumbingList();
+      renderCarpentryList();
       renderColdList();
       renderPendingList();
       renderPhotosGrid();
       renderStoreCatalogBar();
+      renderReceiverCatalogSlider();
       clearSignature();
       updateCatalogBadges();
       if (notify) showToast('Formulario limpio');
@@ -2160,7 +2497,7 @@
       document.getElementById('visit-ot').value = v.ot || generateNextOT(v.date);
       document.getElementById('visit-date').value = v.date;
       document.getElementById('visit-type').value = v.type;
-      document.getElementById('visit-status').value = v.status;
+      document.getElementById('store-observation').value = v.storeObservation || '';
 
       (v.lighting || []).forEach(item => {
         const el = document.getElementById(`qty-${item.id}`);
@@ -2192,9 +2529,13 @@
       document.getElementById('plumbing-notes').value = v.plumbingNotes || '';
       renderPlumbingList();
 
+      carpentryItems = JSON.parse(JSON.stringify(v.carpentry || []));
+      document.getElementById('carpentry-notes').value = v.carpentryNotes || '';
+      renderCarpentryList();
+
       coldItems = JSON.parse(JSON.stringify(v.cold || v.ventus || []));
       pendingItems = JSON.parse(JSON.stringify(v.pendings || []));
-      document.getElementById('extra-comments').value = v.extraComments || '';
+      document.getElementById('closing-observation').value = v.closingObservation || v.extraComments || '';
       photoItems = JSON.parse(JSON.stringify(v.photos || []));
       renderColdList();
       renderPendingList();
@@ -2206,8 +2547,9 @@
       document.getElementById('ext-notes').value = v.extinguishers?.notes || '';
 
       document.getElementById('rec-name').value = v.reception?.name || '';
-      document.getElementById('rec-role').value = v.reception?.role || 'Asesor Local';
+      document.getElementById('rec-role').value = v.reception?.role || 'Jefe(a) de Local';
       document.getElementById('rec-notes').value = v.reception?.notes || '';
+      renderReceiverCatalogSlider();
 
       switchView('form');
       setTimeout(() => loadSignatureImage(v.reception?.signature || null), 120);
@@ -2242,24 +2584,29 @@
       document.getElementById('kpi-visits').textContent = visits.length;
       document.getElementById('kpi-stores').textContent = savedStores.length;
       document.getElementById('kpi-lights').textContent = visits.reduce((acc, v) => acc + (v.lighting || []).reduce((s, i) => s + i.qty, 0), 0);
-      document.getElementById('kpi-pendings').textContent = visits.filter(v => (v.pendings || []).length > 0).length;
+      document.getElementById('kpi-pendings').textContent = visits.filter(v => (v.pendings || []).length > 0 || Boolean((v.closingObservation || v.extraComments || '').trim())).length;
 
       const q = (document.getElementById('history-search').value || '').toLowerCase().trim();
       const storeFilter = document.getElementById('history-store-filter').value;
       const filter = document.getElementById('history-filter').value;
 
       const filtered = visits.filter(v => {
+        const closeObs = (v.closingObservation || v.extraComments || '').trim();
+        const storeObs = (v.storeObservation || '').trim();
         if (storeFilter !== 'ALL' && v.store.toLowerCase() !== storeFilter.toLowerCase()) return false;
-        if (filter === 'PENDING' && (!v.pendings || v.pendings.length === 0) && !v.extraComments) return false;
-        if (filter === 'OPERATIONAL' && v.status !== 'Local 100% Operativo') return false;
+        if (filter === 'PENDING' && (!v.pendings || v.pendings.length === 0) && !closeObs) return false;
+        if (filter === 'WITH_OBS' && !storeObs) return false;
         if (!q) return true;
         const coldArr = v.cold || v.ventus || [];
+        const carpArr = v.carpentry || [];
         const blob = [
-          v.ot, v.store, v.date, v.type, v.lightingNotes, v.outletsNotes, v.plumbingNotes, v.caluga?.status, v.caluga?.notes,
-          v.extinguishers?.status, v.extinguishers?.notes, v.extraComments, v.reception?.name, v.reception?.role,
+          v.ot, v.store, v.date, v.type, storeObs, v.lightingNotes, v.outletsNotes, v.plumbingNotes, v.carpentryNotes,
+          v.caluga?.status, v.caluga?.notes, v.extinguishers?.status, v.extinguishers?.notes, closeObs,
+          v.reception?.name, v.reception?.role,
           ...(v.lighting || []).map(l => `${l.name} ${l.location}`),
           ...(v.outlets || []).map(o => `${o.name} ${o.mount} ${o.location}`),
           ...(v.plumbing || []).map(p => `${p.tipo} ${p.sector} ${p.detalle}`),
+          ...carpArr.map(c => `${c.tipo} ${c.sector} ${c.detalle}`),
           ...coldArr.map(m => `${m.brand || ''} ${m.equipo} ${m.notas}`),
           ...(v.pendings || []).map(p => `${p.descripcion} ${p.material}`)
         ].join(' ').toLowerCase();
@@ -2273,17 +2620,13 @@
       }
 
       listEl.innerHTML = filtered.map(v => {
-        const statusColor = v.status === 'Local 100% Operativo'
-          ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
-          : v.status === 'Operativo con Observaciones'
-            ? 'bg-amber-500/10 text-amber-300 border-amber-500/30'
-            : 'bg-rose-500/10 text-rose-300 border-rose-500/30';
-
         const lightCount = (v.lighting || []).reduce((s, i) => s + i.qty, 0);
         const outletCount = (v.outlets || []).reduce((s, i) => s + i.qty, 0);
         const plumbCount = (v.plumbing || []).length;
+        const carpCount = (v.carpentry || []).length;
         const coldArr = v.cold || v.ventus || [];
-        const pendCount = (v.pendings || []).length;
+        const closeObs = (v.closingObservation || v.extraComments || '').trim();
+        const pendCount = (v.pendings || []).length + (closeObs ? 1 : 0);
         const photoCount = (v.photos || []).length || v.photoCount || v.photosCloudOmitted || 0;
 
         return `
@@ -2293,16 +2636,17 @@
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">${escapeHtml(v.ot || 'S/N OT')}</span>
                   <span class="text-base font-bold text-white">${escapeHtml(v.store)}</span>
-                  <span class="text-xs px-2.5 py-0.5 rounded-full border ${statusColor}">${escapeHtml(v.status)}</span>
+                  <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300">${escapeHtml(v.type)}</span>
                   <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300">${formatDate(v.date)} ${v.savedAt ? '• ' + v.savedAt : ''}</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-400">
                   <span><strong class="text-slate-200">${lightCount}</strong> luces</span>
                   <span><strong class="text-slate-200">${outletCount}</strong> enchufes</span>
                   <span><strong class="text-slate-200">${plumbCount}</strong> gasfitería</span>
+                  <span><strong class="text-amber-300">${carpCount}</strong> carpintería</span>
                   <span><strong class="text-slate-200">${coldArr.length}</strong> máq. frío</span>
                   <span><strong class="text-emerald-300">${photoCount}</strong> fotos</span>
-                  <span class="${pendCount > 0 ? 'text-orange-400 font-semibold' : ''}"><strong>${pendCount}</strong> pendientes</span>
+                  <span class="${pendCount > 0 ? 'text-orange-400 font-semibold' : ''}"><strong>${pendCount}</strong> faltantes</span>
                   <span>Recibe: <strong class="text-slate-200">${escapeHtml(v.reception?.name || 'N/A')}</strong></span>
                 </div>
               </div>
@@ -2332,19 +2676,21 @@
                 <div class="text-cyan-300 pt-1">Caluga: ${escapeHtml(v.caluga?.status || '')} (Cinta: ${v.caluga?.cinta || 0}m, Trafo: ${v.caluga?.trafo || 0})</div>
               </div>
               <div class="bg-obsidian-950 border border-slate-800 rounded-xl p-3 space-y-1">
-                <div class="font-bold text-teal-400">Enchufes y Gasfitería</div>
+                <div class="font-bold text-teal-400">Enchufes, Gasfitería y Carpintería</div>
                 ${(v.outlets || []).map(o => `<div>• ${o.qty}x ${escapeHtml(o.name)} [${escapeHtml(o.mount)}]</div>`).join('') || ''}
-                ${(v.plumbing || []).map(p => `<div class="text-teal-300">• ${p.qty}x ${escapeHtml(p.tipo)} ${p.sector ? '(' + escapeHtml(p.sector) + ')' : ''} ${p.detalle ? '— ' + escapeHtml(p.detalle) : ''}</div>`).join('') || '<div class="text-slate-500">Sin gasfitería</div>'}
+                ${(v.plumbing || []).map(p => `<div class="text-teal-300">• ${p.qty}x ${escapeHtml(p.tipo)} ${p.sector ? '(' + escapeHtml(p.sector) + ')' : ''}</div>`).join('') || ''}
+                ${(v.carpentry || []).map(c => `<div class="text-amber-300">• ${c.qty}x ${escapeHtml(c.tipo)} ${c.sector ? '(' + escapeHtml(c.sector) + ')' : ''}</div>`).join('') || '<div class="text-slate-500">Sin adicionales</div>'}
               </div>
               <div class="bg-obsidian-950 border border-slate-800 rounded-xl p-3 space-y-1">
                 <div class="font-bold text-sky-400">Hussmann / Ventus y Extintores</div>
                 ${coldArr.map(m => `<div>• <strong>${escapeHtml(m.brand || 'Frío')}</strong> ${escapeHtml(m.equipo || '')}: ${escapeHtml(m.notas || 'OK')}</div>`).join('') || '<div class="text-slate-500">Sin máquinas</div>'}
-                <div class="pt-1">Extintores: ${escapeHtml(v.extinguishers?.status || '')} (${v.extinguishers?.qty || 0}) ${v.extinguishers?.notes ? '— ' + escapeHtml(v.extinguishers.notes) : ''}</div>
+                <div class="pt-1">Extintores: ${escapeHtml(v.extinguishers?.status || '')} (${v.extinguishers?.qty || 0})</div>
+                ${v.storeObservation ? `<div class="text-cyan-300 pt-1">Obs. local: ${escapeHtml(v.storeObservation)}</div>` : ''}
               </div>
               <div class="bg-obsidian-950 border border-slate-800 rounded-xl p-3 space-y-1">
-                <div class="font-bold text-orange-400">Pendientes y Recepción</div>
+                <div class="font-bold text-orange-400">Pendientes y Cierre</div>
                 ${(v.pendings || []).map(p => `<div class="text-orange-300">• [${escapeHtml(p.prioridad)}] ${escapeHtml(p.descripcion)}</div>`).join('') || '<div class="text-slate-500">Sin pendientes</div>'}
-                ${v.extraComments ? `<div class="text-cyan-300 pt-1">• Extra: ${escapeHtml(v.extraComments)}</div>` : ''}
+                ${closeObs ? `<div class="text-orange-200 pt-1">• Cierre: ${escapeHtml(closeObs)}</div>` : ''}
                 <div class="text-slate-300 pt-1">Recibió: ${escapeHtml(v.reception?.name || 'N/A')} (${escapeHtml(v.reception?.role || '')})</div>
               </div>
             </div>
@@ -2387,6 +2733,7 @@
       itemUsage['Transformador Caluga'] = { qty: 0, rubro: 'Caluga Exterior' };
       OUTLETS_CATALOG.forEach(c => { itemUsage[c.name] = { qty: 0, rubro: 'Enchufes' }; });
       PLUMBING_TYPES.forEach(t => { itemUsage[t] = { qty: 0, rubro: 'Gasfitería' }; });
+      CARPENTRY_QUICK_ITEMS.forEach(q => { itemUsage[q.tipo] = { qty: 0, rubro: 'Carpintería' }; });
 
       let coldCount = 0;
 
@@ -2409,6 +2756,12 @@
           itemUsage[key].qty += (parseInt(p.qty, 10) || 1);
         });
 
+        (v.carpentry || []).forEach(c => {
+          const key = c.tipo || 'Ajuste de puerta';
+          if (!itemUsage[key]) itemUsage[key] = { qty: 0, rubro: 'Carpintería' };
+          itemUsage[key].qty += (parseInt(c.qty, 10) || 1);
+        });
+
         coldCount += (v.cold || v.ventus || []).length;
       });
 
@@ -2428,7 +2781,8 @@
         'Iluminación Interior': 0,
         'Caluga Exterior': 0,
         'Enchufes': 0,
-        'Gasfitería': 0
+        'Gasfitería': 0,
+        'Carpintería': 0
       };
       sortedEntries.forEach(x => {
         rubroTotals[x.rubro] = (rubroTotals[x.rubro] || 0) + x.qty;
@@ -2447,7 +2801,7 @@
           datasets: [{
             label: 'Cantidad utilizada',
             data: barData,
-            backgroundColor: ['#38bdf8', '#fbbf24', '#2dd4bf', '#a855f7', '#22d3ee', '#fb923c', '#34d399', '#818cf8'],
+            backgroundColor: ['#38bdf8', '#fbbf24', '#2dd4bf', '#a855f7', '#fb923c', '#22d3ee', '#34d399', '#818cf8'],
             borderRadius: 6
           }]
         },
@@ -2471,7 +2825,7 @@
           labels: Object.keys(rubroTotals),
           datasets: [{
             data: Object.values(rubroTotals),
-            backgroundColor: ['#f59e0b', '#06b6d4', '#a855f7', '#14b8a6'],
+            backgroundColor: ['#f59e0b', '#06b6d4', '#a855f7', '#14b8a6', '#fb923c'],
             borderColor: '#0f131a',
             borderWidth: 3
           }]
@@ -2490,7 +2844,8 @@
         'Iluminación Interior': 'bg-amber-400',
         'Caluga Exterior': 'bg-cyan-400',
         'Enchufes': 'bg-purple-400',
-        'Gasfitería': 'bg-teal-400'
+        'Gasfitería': 'bg-teal-400',
+        'Carpintería': 'bg-orange-400'
       };
       document.getElementById('inv-ranking-bars').innerHTML = sortedEntries.map(x => {
         const pct = Math.round((x.qty / maxQty) * 100);
@@ -2547,10 +2902,14 @@
       const activeLights = (v.lighting || []).filter(i => reportVisibility.lighting && reportVisibility.lightingItems[i.id]);
       const activeOutlets = (v.outlets || []).filter(i => reportVisibility.outlets && reportVisibility.outletsItems[i.id]);
       const activePlumbing = (v.plumbing || []).filter(i => reportVisibility.plumbing && reportVisibility.plumbingItems[i.id]);
+      const activeCarpentry = (v.carpentry || []).filter(i => reportVisibility.carpentry && reportVisibility.carpentryItems[i.id]);
       const coldArr = v.cold || v.ventus || [];
       const activeCold = coldArr.filter(i => reportVisibility.cold && reportVisibility.coldItems[i.id]);
       const activePendings = (v.pendings || []).filter(i => reportVisibility.pendings && reportVisibility.pendingItems[i.id]);
-      const hasExtra = Boolean(reportVisibility.extraComments && (v.extraComments || '').trim());
+      const closeObs = (v.closingObservation || v.extraComments || '').trim();
+      const hasClosingObs = Boolean(reportVisibility.closingObservation && closeObs);
+      const storeObs = (v.storeObservation || '').trim();
+      const hasStoreObs = Boolean(reportVisibility.storeObservation && storeObs);
 
       const hechos = [];
       if (activeLights.length > 0 || (reportVisibility.lighting && v.lightingNotes)) {
@@ -2579,6 +2938,12 @@
         hechos.push(`🚿 Gasfitería: ${parts.join(' / ')}`);
       }
 
+      if (activeCarpentry.length > 0 || (reportVisibility.carpentry && v.carpentryNotes)) {
+        const parts = activeCarpentry.map(c => `${c.qty}x ${c.tipo}${c.sector ? ' (' + c.sector + ')' : ''}${c.detalle ? ' - ' + c.detalle : ''}`);
+        if (v.carpentryNotes) parts.push(v.carpentryNotes);
+        hechos.push(`🪚 Carpintería: ${parts.join(' / ')}`);
+      }
+
       if (activeCold.length > 0) {
         hechos.push(`❄️ Frío: ${activeCold.map(m => `${m.brand || 'Equipo'}${m.equipo ? ' (' + m.equipo + ')' : ''}${m.notas ? ' - ' + m.notas : ''}`).join(' / ')}`);
       }
@@ -2587,18 +2952,22 @@
         hechos.push(`🧯 Extintores: ${v.extinguishers.status}${v.extinguishers.qty > 0 ? ' (' + v.extinguishers.qty + ' unid.)' : ''}${v.extinguishers.notes ? ' — ' + v.extinguishers.notes : ''}`);
       }
 
+      if (hasStoreObs) {
+        hechos.push(`🏪 Obs. del local: ${storeObs}`);
+      }
+
       const otTag = v.ot ? ` | *${v.ot}*` : '';
-      const hasAnyMissing = activePendings.length > 0 || hasExtra;
+      const hasAnyMissing = activePendings.length > 0 || hasClosingObs;
       const speech = hasAnyMissing
-        ? `🛠️ ${greeting}, compartimos el resumen de mantención en 🏪 *${v.store}*${otTag} (${formatDate(v.date)}). Dejamos operativo lo indicado y quedó anotado lo pendiente para seguimiento.`
+        ? `🛠️ ${greeting}, compartimos el resumen de mantención en 🏪 *${v.store}*${otTag} (${formatDate(v.date)}). Dejamos operativo lo indicado y quedó anotado lo que faltó para seguimiento.`
         : `🛠️ ${greeting}, compartimos el resumen de mantención en 🏪 *${v.store}*${otTag} (${formatDate(v.date)}). Todo lo revisado quedó operativo sin pendientes.`;
 
       const missingLines = [];
       activePendings.forEach(p => {
         missingLines.push(`• ${p.descripcion}${p.material ? ' (' + p.material + ')' : ''}`);
       });
-      if (hasExtra) {
-        missingLines.push(`• ${v.extraComments.trim()}`);
+      if (hasClosingObs) {
+        missingLines.push(`• ${closeObs}`);
       }
 
       const lines = [
@@ -2613,7 +2982,7 @@
 
       if (reportVisibility.reception && v.reception?.name) {
         lines.push(``);
-        lines.push(`📋 Recibe: *${v.reception.name}* (${v.reception.role || 'Asesor Local'}) ${v.reception.signature ? '✍️ Firmado' : ''}`);
+        lines.push(`📋 Recibe: *${v.reception.name}* (${v.reception.role || 'Jefe(a) de Local'}) ${v.reception.signature ? '✍️ Firmado' : ''}`);
       }
 
       return lines.join('\n');
@@ -2621,12 +2990,17 @@
 
     function buildFullWhatsAppMessage(v) {
       const greeting = getTimeGreeting();
+      const storeObs = (v.storeObservation || '').trim();
+      const closeObs = (v.closingObservation || v.extraComments || '').trim();
       const lines = [
         `🛠️ *${greeting} — INFORME MANTENCIÓN EDX*`,
         `📄 *OT:* ${v.ot || 'S/N'} | 🏪 *Local:* ${v.store} (${formatDate(v.date)})`,
-        `📌 *Estado:* ${v.status}`,
+        `🔧 *Tipo:* ${v.type}`,
         ``
       ];
+      if (reportVisibility.storeObservation && storeObs) {
+        lines.push(`🏪 *Observación del local:* ${storeObs}`);
+      }
       const activeLights = (v.lighting || []).filter(i => reportVisibility.lighting && reportVisibility.lightingItems[i.id]);
       if (reportVisibility.lighting && (activeLights.length > 0 || v.lightingNotes)) {
         lines.push(`💡 *Iluminación:*`);
@@ -2648,6 +3022,12 @@
         activePlumbing.forEach(p => lines.push(`- ${p.qty}x ${p.tipo}${p.sector ? ' (' + p.sector + ')' : ''} ${p.detalle ? '— ' + p.detalle : ''}`));
         if (v.plumbingNotes) lines.push(`- Detalle: ${v.plumbingNotes}`);
       }
+      const activeCarpentry = (v.carpentry || []).filter(i => reportVisibility.carpentry && reportVisibility.carpentryItems[i.id]);
+      if (reportVisibility.carpentry && (activeCarpentry.length > 0 || v.carpentryNotes)) {
+        lines.push(`🪚 *Carpintería:*`);
+        activeCarpentry.forEach(c => lines.push(`- ${c.qty}x ${c.tipo}${c.sector ? ' (' + c.sector + ')' : ''} ${c.detalle ? '— ' + c.detalle : ''}`));
+        if (v.carpentryNotes) lines.push(`- Detalle: ${v.carpentryNotes}`);
+      }
       const coldArr = v.cold || v.ventus || [];
       const activeCold = coldArr.filter(i => reportVisibility.cold && reportVisibility.coldItems[i.id]);
       if (reportVisibility.cold && activeCold.length > 0) {
@@ -2662,11 +3042,11 @@
         lines.push(`⚠️ *Pendientes:*`);
         activePendings.forEach(p => lines.push(`- [${p.prioridad}] ${p.descripcion}`));
       }
-      if (reportVisibility.extraComments && (v.extraComments || '').trim()) {
-        lines.push(`📝 *Comentarios adicionales / Lo que falta:* ${v.extraComments.trim()}`);
+      if (reportVisibility.closingObservation && closeObs) {
+        lines.push(`⚠️ *Lo que faltó / Observación de cierre:* ${closeObs}`);
       }
       if (reportVisibility.reception) {
-        lines.push(`📋 *Recepción:* ${v.reception?.name || 'N/A'} (${v.reception?.role || 'Asesor Local'}) ${v.reception?.signature ? '✍️ Firmado' : ''}`);
+        lines.push(`📋 *Recepción:* ${v.reception?.name || 'N/A'} (${v.reception?.role || 'Jefe(a) de Local'}) ${v.reception?.signature ? '✍️ Firmado' : ''}`);
       }
       return lines.join('\n');
     }
@@ -2685,8 +3065,12 @@
 
       const coldArr = v.cold || v.ventus || [];
       const plumbArr = v.plumbing || [];
+      const carpArr = v.carpentry || [];
+      const closeObs = (v.closingObservation || v.extraComments || '').trim();
+      const storeObs = (v.storeObservation || '').trim();
 
       reportVisibility = {
+        storeObservation: Boolean(storeObs),
         lighting: (v.lighting || []).length > 0 || Boolean(v.lightingNotes),
         lightingItems: Object.fromEntries((v.lighting || []).map(i => [i.id, true])),
         caluga: v.caluga?.status !== 'Sin intervención / Operativa' || (v.caluga?.cinta || 0) > 0 || (v.caluga?.trafo || 0) > 0 || Boolean(v.caluga?.notes),
@@ -2694,12 +3078,14 @@
         outletsItems: Object.fromEntries((v.outlets || []).map(i => [i.id, true])),
         plumbing: plumbArr.length > 0 || Boolean(v.plumbingNotes),
         plumbingItems: Object.fromEntries(plumbArr.map(i => [i.id, true])),
+        carpentry: carpArr.length > 0 || Boolean(v.carpentryNotes),
+        carpentryItems: Object.fromEntries(carpArr.map(i => [i.id, true])),
         cold: coldArr.length > 0,
         coldItems: Object.fromEntries(coldArr.map(i => [i.id, true])),
         extinguishers: v.extinguishers?.status !== 'No revisado en esta visita' && ((v.extinguishers?.qty || 0) > 0 || Boolean(v.extinguishers?.notes) || v.extinguishers?.status === 'Cambiados / Recargados en visita' || v.extinguishers?.status === 'Requiere cambio urgente (Vencido/Descargado)'),
         pendings: (v.pendings || []).length > 0,
         pendingItems: Object.fromEntries((v.pendings || []).map(i => [i.id, true])),
-        extraComments: Boolean((v.extraComments || '').trim()),
+        closingObservation: Boolean(closeObs),
         photos: (v.photos || []).length > 0,
         photoItems: Object.fromEntries((v.photos || []).map(i => [i.id, true])),
         reception: true
@@ -2725,6 +3111,7 @@
       const container = document.getElementById('report-toggles-container');
       const coldArr = v.cold || v.ventus || [];
       const plumbArr = v.plumbing || [];
+      const carpArr = v.carpentry || [];
 
       const buildSectionToggle = (key, label, childrenHtml = '') => `
         <div class="bg-obsidian-950 border border-slate-800 rounded-xl p-3 space-y-2">
@@ -2757,6 +3144,13 @@
         </label>
       `).join('');
 
+      const carpentryChildren = carpArr.map((c, idx) => `
+        <label class="flex items-center justify-between text-[11px] text-slate-400 cursor-pointer">
+          <span class="truncate pr-2">${c.qty}x ${escapeHtml(c.tipo || '#' + (idx + 1))}</span>
+          <input type="checkbox" ${reportVisibility.carpentryItems[c.id] ? 'checked' : ''} onchange="toggleReportKey('carpentryItems', '${c.id}')" class="rounded bg-slate-800 border-slate-600 text-cyan-500" />
+        </label>
+      `).join('');
+
       const coldChildren = coldArr.map((m, idx) => `
         <label class="flex items-center justify-between text-[11px] text-slate-400 cursor-pointer">
           <span class="truncate pr-2">${escapeHtml(m.brand || 'Frío')} — ${escapeHtml(m.equipo || '#' + (idx + 1))}</span>
@@ -2779,14 +3173,16 @@
       `).join('');
 
       container.innerHTML = [
+        buildSectionToggle('storeObservation', 'Observación del local'),
         buildSectionToggle('lighting', 'Iluminación Interior', lightingChildren),
         buildSectionToggle('caluga', 'Caluga Exterior'),
         buildSectionToggle('outlets', 'Enchufes', outletsChildren),
         buildSectionToggle('plumbing', 'Gasfitería Menor', plumbingChildren),
+        buildSectionToggle('carpentry', 'Carpintería Básica', carpentryChildren),
         buildSectionToggle('cold', 'Máquinas Hussmann / Ventus', coldChildren),
         buildSectionToggle('extinguishers', 'Extintores'),
         buildSectionToggle('pendings', 'Pendientes', pendingChildren),
-        buildSectionToggle('extraComments', 'Comentarios Adicionales / Lo que falta (Opcional)'),
+        buildSectionToggle('closingObservation', 'Observación de cierre (lo que faltó)'),
         buildSectionToggle('photos', `Fotos (${(v.photos || []).length})`, photoChildren),
         buildSectionToggle('reception', 'Recepción y Firma')
       ].join('');
@@ -2798,10 +3194,15 @@
       const activeOutlets = (v.outlets || []).filter(i => reportVisibility.outlets && reportVisibility.outletsItems[i.id]);
       const plumbArr = v.plumbing || [];
       const activePlumbing = plumbArr.filter(i => reportVisibility.plumbing && reportVisibility.plumbingItems[i.id]);
+      const carpArr = v.carpentry || [];
+      const activeCarpentry = carpArr.filter(i => reportVisibility.carpentry && reportVisibility.carpentryItems[i.id]);
       const coldArr = v.cold || v.ventus || [];
       const activeCold = coldArr.filter(i => reportVisibility.cold && reportVisibility.coldItems[i.id]);
       const activePendings = (v.pendings || []).filter(i => reportVisibility.pendings && reportVisibility.pendingItems[i.id]);
-      const hasExtra = Boolean(reportVisibility.extraComments && (v.extraComments || '').trim());
+      const closeObs = (v.closingObservation || v.extraComments || '').trim();
+      const hasClosingObs = Boolean(reportVisibility.closingObservation && closeObs);
+      const storeObs = (v.storeObservation || '').trim();
+      const hasStoreObs = Boolean(reportVisibility.storeObservation && storeObs);
       const activePhotos = (v.photos || []).filter(i => reportVisibility.photos && reportVisibility.photoItems[i.id]);
 
       sheet.innerHTML = `
@@ -2812,7 +3213,6 @@
             <div class="inline-block mt-1 text-xs font-extrabold px-2.5 py-0.5 rounded bg-slate-900 text-white">${escapeHtml(v.ot || 'S/N OT')}</div>
           </div>
           <div class="text-left sm:text-right text-xs space-y-1">
-            <div class="font-bold text-slate-900">${escapeHtml(v.status)}</div>
             <div class="text-slate-600">Fecha: <strong>${formatDate(v.date)}</strong></div>
             <div class="text-slate-600">Tipo: <strong>${escapeHtml(v.type)}</strong></div>
           </div>
@@ -2823,6 +3223,13 @@
           <div><span class="text-slate-500 block">N° Orden de Trabajo:</span><strong class="text-sm text-blue-800">${escapeHtml(v.ot || 'S/N')}</strong></div>
           <div><span class="text-slate-500 block">Área Emitente:</span><strong class="text-sm text-slate-900">Área de Mantención EDX</strong></div>
         </div>
+
+        ${hasStoreObs ? `
+          <div class="space-y-1.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 border-b border-slate-300 pb-1">Observación del Local</h3>
+            <div class="text-xs bg-slate-50 p-3 rounded border border-slate-200 text-slate-800">${escapeHtml(storeObs)}</div>
+          </div>
+        ` : ''}
 
         ${reportVisibility.lighting && (activeLights.length > 0 || v.lightingNotes) ? `
           <div class="space-y-2">
@@ -2877,39 +3284,52 @@
           </div>
         ` : ''}
 
+        ${reportVisibility.carpentry && (activeCarpentry.length > 0 || v.carpentryNotes) ? `
+          <div class="space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 border-b border-slate-300 pb-1">5. Carpintería Básica</h3>
+            ${activeCarpentry.length > 0 ? `
+              <table class="w-full text-xs border-collapse">
+                <thead><tr class="bg-slate-100 text-left"><th class="p-2 border border-slate-300">Trabajo</th><th class="p-2 border border-slate-300 text-center w-20">Cant.</th><th class="p-2 border border-slate-300">Sector</th><th class="p-2 border border-slate-300">Detalle</th></tr></thead>
+                <tbody>${activeCarpentry.map(c => `<tr><td class="p-2 border border-slate-300 font-semibold">${escapeHtml(c.tipo)}</td><td class="p-2 border border-slate-300 text-center font-bold">${c.qty}</td><td class="p-2 border border-slate-300">${escapeHtml(c.sector || 'General')}</td><td class="p-2 border border-slate-300">${escapeHtml(c.detalle || '-')}</td></tr>`).join('')}</tbody>
+              </table>
+            ` : ''}
+            ${v.carpentryNotes ? `<div class="text-xs bg-slate-50 p-2.5 rounded border border-slate-200"><strong>Detalle:</strong> ${escapeHtml(v.carpentryNotes)}</div>` : ''}
+          </div>
+        ` : ''}
+
         ${reportVisibility.cold && activeCold.length > 0 ? `
           <div class="space-y-2">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 border-b border-slate-300 pb-1">5. Máquinas Hussmann y/o Ventus</h3>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 border-b border-slate-300 pb-1">6. Máquinas Hussmann y/o Ventus</h3>
             ${activeCold.map((m, idx) => `<div class="text-xs bg-slate-50 p-2.5 rounded border border-slate-200"><strong>${idx + 1}. ${escapeHtml(m.brand || 'Equipo')} — ${escapeHtml(m.equipo || 'Sector')}</strong> — ${escapeHtml(m.notas || 'Mantención realizada')}</div>`).join('')}
           </div>
         ` : ''}
 
         ${reportVisibility.extinguishers ? `
           <div class="space-y-1.5">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 border-b border-slate-300 pb-1">6. Extintores</h3>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 border-b border-slate-300 pb-1">7. Extintores</h3>
             <div class="text-xs bg-slate-50 p-3 rounded border border-slate-200">Estado: <strong>${escapeHtml(v.extinguishers?.status || '')}</strong> (${v.extinguishers?.qty || 0} unid.) ${v.extinguishers?.notes ? '— <strong>Detalle:</strong> ' + escapeHtml(v.extinguishers.notes) : ''}</div>
           </div>
         ` : ''}
 
         ${reportVisibility.pendings && activePendings.length > 0 ? `
           <div class="space-y-2">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-orange-800 border-b border-orange-300 pb-1">7. Pendientes</h3>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-orange-800 border-b border-orange-300 pb-1">8. Pendientes</h3>
             <ul class="list-disc pl-5 text-xs space-y-1">
               ${activePendings.map(p => `<li><strong>[${escapeHtml(p.prioridad)}]</strong> ${escapeHtml(p.descripcion)} ${p.material ? `<em>(${escapeHtml(p.material)})</em>` : ''}</li>`).join('')}
             </ul>
           </div>
         ` : ''}
 
-        ${hasExtra ? `
+        ${hasClosingObs ? `
           <div class="space-y-1.5">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-900 border-b border-cyan-300 pb-1">Comentarios Adicionales / Lo que Falta</h3>
-            <div class="text-xs bg-cyan-50/70 p-3 rounded border border-cyan-200 text-slate-800">${escapeHtml(v.extraComments.trim())}</div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-orange-800 border-b border-orange-300 pb-1">Observación de Cierre (Lo que Faltó)</h3>
+            <div class="text-xs bg-orange-50/70 p-3 rounded border border-orange-200 text-slate-800">${escapeHtml(closeObs)}</div>
           </div>
         ` : ''}
 
         ${reportVisibility.photos && activePhotos.length > 0 ? `
           <div class="space-y-2">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 border-b border-slate-300 pb-1">8. Evidencia Fotográfica (${activePhotos.length} foto(s))</h3>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 border-b border-slate-300 pb-1">9. Evidencia Fotográfica (${activePhotos.length} foto(s))</h3>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
               ${activePhotos.map((p, idx) => `
                 <div class="border border-slate-300 rounded-lg overflow-hidden bg-slate-100 flex flex-col">
@@ -2930,14 +3350,14 @@
             <div class="text-xs space-y-1">
               <div class="font-bold uppercase text-slate-800">Recepción Conforme</div>
               <div>Recibe: <strong>${escapeHtml(v.reception?.name || 'No registrado')}</strong></div>
-              <div>Cargo: <strong>${escapeHtml(v.reception?.role || 'Asesor Local')}</strong></div>
+              <div>Cargo: <strong>${escapeHtml(v.reception?.role || 'Jefe(a) de Local')}</strong></div>
               <div class="text-slate-600 italic">"${escapeHtml(v.reception?.notes || '')}"</div>
             </div>
             <div class="flex flex-col items-center">
               <div class="w-full max-w-[220px] h-20 border-b border-slate-800 flex items-center justify-center">
                 ${v.reception?.signature ? `<img src="${v.reception.signature}" alt="Firma" class="max-h-16 object-contain" />` : `<span class="text-[11px] text-slate-400">Sin firma</span>`}
               </div>
-              <span class="text-[11px] text-slate-700 mt-1">Firma Recepción (${escapeHtml(v.reception?.role || 'Asesor Local')})</span>
+              <span class="text-[11px] text-slate-700 mt-1">Firma Recepción (${escapeHtml(v.reception?.role || 'Jefe(a) de Local')})</span>
             </div>
           </div>
         ` : ''}
@@ -3073,9 +3493,6 @@
         doc.setFontSize(8.5);
         doc.setFont('helvetica', 'normal');
         doc.text(`${v.ot || 'S/N OT'}   •   Fecha: ${formatDate(v.date)}   •   ${v.type}`, margin + 4, y + 19);
-
-        doc.setFont('helvetica', 'bold');
-        doc.text(v.status, margin + contentW - 4, y + 13.5, { align: 'right' });
         y += 26;
 
         doc.setFillColor(248, 250, 252);
@@ -3097,6 +3514,12 @@
         doc.setTextColor(15, 23, 42);
         doc.text('Mantención EDX', margin + 135, y + 10.2);
         y += 18;
+
+        const storeObs = (v.storeObservation || '').trim();
+        if (reportVisibility.storeObservation && storeObs) {
+          drawSectionHeader('Observación del Local');
+          drawNoteBox('', storeObs);
+        }
 
         const activeLights = (v.lighting || []).filter(i => reportVisibility.lighting && reportVisibility.lightingItems[i.id]);
         if (reportVisibility.lighting && (activeLights.length > 0 || v.lightingNotes)) {
@@ -3143,10 +3566,23 @@
           if (v.plumbingNotes) drawNoteBox('Detalle:', v.plumbingNotes);
         }
 
+        const activeCarpentry = (v.carpentry || []).filter(i => reportVisibility.carpentry && reportVisibility.carpentryItems[i.id]);
+        if (reportVisibility.carpentry && (activeCarpentry.length > 0 || v.carpentryNotes)) {
+          drawSectionHeader('5. Carpintería Básica');
+          if (activeCarpentry.length > 0) {
+            drawTable(
+              ['Trabajo', 'Cant.', 'Sector', 'Detalle'],
+              [48, 18, 46, contentW - 112],
+              activeCarpentry.map(c => [c.tipo, String(c.qty), c.sector || 'General', c.detalle || '-'])
+            );
+          }
+          if (v.carpentryNotes) drawNoteBox('Detalle:', v.carpentryNotes);
+        }
+
         const coldArr = v.cold || v.ventus || [];
         const activeCold = coldArr.filter(i => reportVisibility.cold && reportVisibility.coldItems[i.id]);
         if (reportVisibility.cold && activeCold.length > 0) {
-          drawSectionHeader('5. Máquinas Hussmann y/o Ventus');
+          drawSectionHeader('6. Máquinas Hussmann y/o Ventus');
           drawTable(
             ['Marca', 'Mueble / Ubicación', 'Observación'],
             [42, 58, contentW - 100],
@@ -3155,14 +3591,14 @@
         }
 
         if (reportVisibility.extinguishers) {
-          drawSectionHeader('6. Revisión de Extintores');
+          drawSectionHeader('7. Revisión de Extintores');
           const extTxt = `Estado: ${v.extinguishers?.status || ''} (${v.extinguishers?.qty || 0} unid.)${v.extinguishers?.notes ? '  —  Detalle: ' + v.extinguishers.notes : ''}`;
           drawNoteBox('', extTxt);
         }
 
         const activePendings = (v.pendings || []).filter(i => reportVisibility.pendings && reportVisibility.pendingItems[i.id]);
         if (reportVisibility.pendings && activePendings.length > 0) {
-          drawSectionHeader('7. Pendientes / Seguimiento', [154, 52, 18]);
+          drawSectionHeader('8. Pendientes / Seguimiento', [154, 52, 18]);
           drawTable(
             ['Prioridad', 'Descripción', 'Material Necesario'],
             [26, 98, contentW - 124],
@@ -3170,14 +3606,15 @@
           );
         }
 
-        if (reportVisibility.extraComments && (v.extraComments || '').trim()) {
-          drawSectionHeader('Comentarios Adicionales / Lo que Falta', [14, 116, 144]);
-          drawNoteBox('', v.extraComments.trim(), [236, 254, 255], [165, 243, 252]);
+        const closeObs = (v.closingObservation || v.extraComments || '').trim();
+        if (reportVisibility.closingObservation && closeObs) {
+          drawSectionHeader('Observación de Cierre (Lo que Faltó)', [154, 52, 18]);
+          drawNoteBox('', closeObs, [255, 247, 237], [254, 215, 170]);
         }
 
         const activePhotos = (v.photos || []).filter(i => reportVisibility.photos && reportVisibility.photoItems[i.id]);
         if (reportVisibility.photos && activePhotos.length > 0) {
-          drawSectionHeader(`8. Evidencia Fotográfica (${activePhotos.length} foto(s))`);
+          drawSectionHeader(`9. Evidencia Fotográfica (${activePhotos.length} foto(s))`);
 
           const gapCols = 6;
           const cellW = (contentW - gapCols) / 2;
@@ -3251,7 +3688,7 @@
           doc.setFont('helvetica', 'normal');
           doc.setFontSize(8.5);
           doc.text(`Recibe: ${v.reception?.name || 'No registrado'}`, margin, y + 5.5);
-          doc.text(`Cargo: ${v.reception?.role || 'Asesor Local'}`, margin, y + 10.5);
+          doc.text(`Cargo: ${v.reception?.role || 'Jefe(a) de Local'}`, margin, y + 10.5);
           const obsLines = doc.splitTextToSize(`"${v.reception?.notes || ''}"`, 98);
           doc.setTextColor(71, 85, 105);
           doc.text(obsLines, margin, y + 15.5);
@@ -3267,7 +3704,7 @@
           doc.line(sigBoxX, y + 19, sigBoxX + sigBoxW, y + 19);
           doc.setFontSize(7.5);
           doc.setTextColor(51, 65, 85);
-          doc.text(`Firma Recepción (${v.reception?.role || 'Asesor Local'})`, sigBoxX + sigBoxW / 2, y + 23, { align: 'center' });
+          doc.text(`Firma Recepción (${v.reception?.role || 'Jefe(a) de Local'})`, sigBoxX + sigBoxW / 2, y + 23, { align: 'center' });
         }
 
         const safeOT = (v.ot || 'OT').replace(/[^a-zA-Z0-9_-]/g, '_');
@@ -3292,7 +3729,7 @@
         return;
       }
       showToast('Sincronizando todo con Firebase...');
-      const res = await window.syncAllLocalToCloud(savedStores, visits);
+      const res = await window.syncAllLocalToCloud(savedStores, visits, savedReceivers);
       if (res.fail === 0 && (res.ok > 0 || visits.length > 0)) {
         showToast(`Sincronizado (${res.ok} elementos en Firebase)`);
       } else if (res.fail > 0) {
@@ -3303,7 +3740,7 @@
     }
 
     function openBackupModal() {
-      renderBackupModalStores();
+      renderBackupModalCatalogs();
       document.getElementById('backup-modal').classList.remove('hidden');
       lucide.createIcons();
     }
@@ -3312,7 +3749,7 @@
       document.getElementById('backup-modal').classList.add('hidden');
     }
 
-    function renderBackupModalStores() {
+    function renderBackupModalCatalogs() {
       document.getElementById('modal-stores-count').textContent = `${savedStores.length} local(es)`;
       const list = document.getElementById('modal-stores-list');
       list.innerHTML = savedStores.length === 0
@@ -3321,6 +3758,17 @@
           <div class="flex items-center justify-between bg-obsidian-950 border border-slate-800 rounded-lg px-3 py-2 text-xs">
             <span class="text-slate-200">${escapeHtml(s)}</span>
             <button type="button" onclick="deleteSavedStore('${escapeHtml(s).replace(/'/g, "\\'")}')" class="text-rose-400"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+          </div>
+        `).join('');
+
+      document.getElementById('modal-receivers-count').textContent = `${savedReceivers.length} receptor(es)`;
+      const recList = document.getElementById('modal-receivers-list');
+      recList.innerHTML = savedReceivers.length === 0
+        ? `<p class="text-xs text-slate-500 py-2">Aún no hay receptores guardados.</p>`
+        : savedReceivers.map(r => `
+          <div class="flex items-center justify-between bg-obsidian-950 border border-slate-800 rounded-lg px-3 py-2 text-xs">
+            <span class="text-slate-200">${escapeHtml(r.name)} <span class="text-slate-500">(${escapeHtml(r.role || '')})</span></span>
+            <button type="button" onclick="deleteSavedReceiver('${escapeHtml(r.name).replace(/'/g, "\\'")}')" class="text-rose-400"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
           </div>
         `).join('');
       lucide.createIcons();
@@ -3333,7 +3781,7 @@
         const hydrated = await ensureVisitPhotosLoaded({ ...v });
         fullVisits.push(hydrated);
       }
-      const blob = new Blob([JSON.stringify({ app: 'MantencionPro EDX', exportedAt: new Date().toISOString(), stores: savedStores, visits: fullVisits }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ app: 'MantencionPro EDX', exportedAt: new Date().toISOString(), stores: savedStores, receivers: savedReceivers, visits: fullVisits }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -3358,10 +3806,11 @@
             persistVisits();
           }
           if (Array.isArray(data.stores)) { savedStores = data.stores; localStorage.setItem(STORES_KEY, JSON.stringify(savedStores)); syncStoresUI(); }
+          if (Array.isArray(data.receivers)) { savedReceivers = data.receivers; localStorage.setItem(RECEIVERS_KEY, JSON.stringify(savedReceivers)); syncReceiversUI(); }
           if (window.syncAllLocalToCloud) {
-            await window.syncAllLocalToCloud(savedStores, visits);
+            await window.syncAllLocalToCloud(savedStores, visits, savedReceivers);
           }
-          renderBackupModalStores();
+          renderBackupModalCatalogs();
           renderHistory();
           showToast('Respaldo restaurado y sincronizado');
         } catch { showToast('Archivo inválido', 'error'); }
