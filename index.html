@@ -2,12 +2,9 @@
 <html lang="es" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
-  <title>MantenciónPro EDX — Registro Técnico, Inventario y Reportes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MantenciónPro EDX — Gestión Técnica y Reportes</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -15,7 +12,7 @@
         extend: {
           colors: {
             obsidian: {
-              950: '#090b10',
+              950: '#080b10',
               900: '#0f131a',
               850: '#141923',
               800: '#1a202c',
@@ -26,98 +23,86 @@
       }
     };
   </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: #0f131a; }
-    ::-webkit-scrollbar-thumb { background: #262f40; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #3b4861; }
-
-    input, select, textarea {
-      font-size: 16px !important;
-    }
-
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #080b10; }
+    ::-webkit-scrollbar-thumb { background: #262f40; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
     @media print {
-      body * { visibility: hidden; }
-      #report-print-sheet, #report-print-sheet * { visibility: visible; }
-      #report-print-sheet {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        box-shadow: none !important;
-        margin: 0 !important;
-        padding: 16px !important;
-      }
+      body { background: #ffffff !important; color: #0f172a !important; }
       .no-print { display: none !important; }
+      #report-print-sheet { box-shadow: none !important; border: none !important; padding: 0 !important; }
     }
   </style>
 </head>
-<body class="bg-obsidian-950 text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-blue-500/30 selection:text-blue-200">
+<body class="bg-obsidian-950 text-slate-100 min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
 
-  <!-- Toast Notification -->
-  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm no-print"></div>
 
-  <!-- Top Navigation -->
-  <header class="bg-obsidian-900 border-b border-slate-800 no-print">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center shrink-0">
-          <i data-lucide="wrench" class="w-4 h-4 sm:w-5 sm:h-5 text-white"></i>
-        </div>
-        <div class="truncate">
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-sm sm:text-lg font-bold tracking-tight text-white truncate">MantenciónPro <span class="text-cyan-400">EDX</span></h1>
-            <span id="autosave-badge" class="hidden sm:inline-flex text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Guardado local activo
-            </span>
-            <span id="cloud-badge" class="inline-flex text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30 items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Firebase: conectando...
-            </span>
+  <!-- HEADER & NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-obsidian-950/90 backdrop-blur-md border-b border-slate-800 no-print">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+            <i data-lucide="wrench" class="w-5 h-5 text-white"></i>
           </div>
-          <p class="hidden sm:block text-xs text-slate-400">Área de Mantención EDX — Registro, Inventario y Reportes</p>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-none">MantenciónPro <span class="text-cyan-400">EDX</span></h1>
+            <p class="text-[11px] text-slate-400 mt-0.5">Gestión Técnica de Tiendas y Reportes</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="cloud-badge" class="inline-flex text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Conectando Firebase...
+          </span>
+          <span id="autosave-badge" class="hidden sm:inline-flex text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Guardado local activo
+          </span>
+          <button type="button" onclick="openBackupModal()" class="px-2.5 py-1.5 rounded-xl bg-obsidian-900 hover:bg-obsidian-800 border border-slate-700 text-slate-200 text-xs font-medium flex items-center gap-1.5">
+            <i data-lucide="database-backup" class="w-3.5 h-3.5 text-cyan-400"></i>
+            <span class="hidden sm:inline">Respaldo</span>
+          </button>
         </div>
       </div>
 
-      <button onclick="openBackupModal()" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-slate-700 text-xs font-medium text-slate-200 shrink-0" title="Respaldo y Locales">
-        <i data-lucide="database-backup" class="w-4 h-4 text-cyan-400"></i>
-        <span class="hidden sm:inline">Respaldo y Locales</span>
-      </button>
-    </div>
-
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 pb-2.5">
-      <nav class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-obsidian-950 p-1 rounded-xl border border-slate-800">
-        <button id="tab-form" onclick="switchView('form')" class="flex items-center justify-center gap-1.5 px-2 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all bg-blue-600 text-white shadow">
-          <i data-lucide="clipboard-plus" class="w-4 h-4 shrink-0"></i>
+      <nav class="grid grid-cols-4 gap-1.5 bg-obsidian-900 p-1 rounded-xl border border-slate-800">
+        <button type="button" id="tab-form" onclick="switchView('form')" class="flex items-center justify-center gap-1.5 px-2 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all bg-blue-600 text-white shadow">
+          <i data-lucide="clipboard-edit" class="w-4 h-4"></i>
           <span>Nueva Visita</span>
         </button>
-        <button id="tab-history" onclick="switchView('history')" class="flex items-center justify-center gap-1.5 px-2 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-white hover:bg-obsidian-800">
-          <i data-lucide="history" class="w-4 h-4 shrink-0"></i>
+        <button type="button" id="tab-history" onclick="switchView('history')" class="flex items-center justify-center gap-1.5 px-2 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-white hover:bg-obsidian-800">
+          <i data-lucide="history" class="w-4 h-4"></i>
           <span>Historial</span>
-          <span id="history-count-badge" class="text-[11px] bg-slate-800 text-slate-300 px-1.5 py-0.2 rounded-full">0</span>
+          <span id="history-count-badge" class="text-[10px] px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-300">0</span>
         </button>
-        <button id="tab-inventory" onclick="switchView('inventory')" class="flex items-center justify-center gap-1.5 px-2 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-white hover:bg-obsidian-800">
-          <i data-lucide="pie-chart" class="w-4 h-4 shrink-0 text-cyan-400"></i>
+        <button type="button" id="tab-inventory" onclick="switchView('inventory')" class="flex items-center justify-center gap-1.5 px-2 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-white hover:bg-obsidian-800">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
           <span>Inventario</span>
         </button>
-        <button id="tab-report" onclick="switchView('report')" class="flex items-center justify-center gap-1.5 px-2 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-white hover:bg-obsidian-800">
-          <i data-lucide="file-check-2" class="w-4 h-4 shrink-0"></i>
+        <button type="button" id="tab-report" onclick="switchView('report')" class="flex items-center justify-center gap-1.5 px-2 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-white hover:bg-obsidian-800">
+          <i data-lucide="file-check-2" class="w-4 h-4"></i>
           <span>Informe</span>
         </button>
       </nav>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-20">
+  <main class="max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-7">
 
     <!-- ==================== VIEW 1: FORMULARIO DE VISITA ==================== -->
     <section id="view-form" class="space-y-5">
-      <div class="flex items-center justify-between gap-2 bg-obsidian-900 border border-slate-800 rounded-2xl p-3.5 sm:p-5">
+      <div class="flex items-center justify-between gap-3">
         <div>
-          <h2 id="form-mode-title" class="text-base sm:text-lg font-semibold text-white">Registro de Visita</h2>
-          <p class="text-xs text-slate-400">Se guarda en el equipo y se sincroniza automáticamente en Firebase.</p>
+          <h2 id="form-mode-title" class="text-lg sm:text-xl font-bold text-white">Registro de Visita</h2>
+          <p class="text-xs text-slate-400">Completa los trabajos realizados en el local para emitir el informe técnico</p>
         </div>
-        <button type="button" onclick="resetForm()" class="px-3 py-2 rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800 text-xs font-medium flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="resetForm(true)" class="px-3 py-2 rounded-xl bg-obsidian-900 hover:bg-obsidian-800 border border-slate-700 text-slate-300 text-xs font-medium flex items-center gap-1.5">
           <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
           <span>Limpiar</span>
         </button>
@@ -126,168 +111,162 @@
       <form id="visit-form" onsubmit="saveVisit(event)" class="space-y-5">
         <input type="hidden" id="editing-id" value="" />
 
-        <!-- 1. Datos Generales de la Visita -->
+        <!-- 1. Datos del Local y OT -->
         <div class="bg-obsidian-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
-          <div class="flex items-center gap-2.5 border-b border-slate-800 pb-3">
-            <div class="p-2 rounded-lg bg-blue-500/10 text-blue-400">
-              <i data-lucide="store" class="w-5 h-5"></i>
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div class="flex items-center gap-2.5">
+              <div class="p-2 rounded-lg bg-blue-500/10 text-blue-400">
+                <i data-lucide="store" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-white text-sm sm:text-base">1. Datos del Local y Orden de Trabajo</h3>
+                <p class="text-xs text-slate-400">Selecciona un local catalogado o ingresa uno nuevo</p>
+              </div>
             </div>
-            <div>
-              <h3 class="font-semibold text-white text-sm sm:text-base">1. Datos del Local y Orden de Trabajo (OT)</h3>
-              <p class="text-xs text-slate-400">Catalogación automática al guardar + barra deslizable de búsqueda</p>
+            <span id="saved-stores-hint" class="text-[11px] text-cyan-400 font-medium">0 local(es) catalogados</span>
+          </div>
+
+          <div class="bg-obsidian-950 border border-slate-800/90 rounded-xl p-3 space-y-2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-slate-400 flex items-center gap-1.5">
+                <i data-lucide="bookmark" class="w-3.5 h-3.5 text-cyan-400"></i>
+                Locales frecuentes (toca para seleccionar):
+              </span>
+              <input type="text" id="store-catalog-search" oninput="renderStoreCatalogBar()" placeholder="Filtrar catálogo..." class="bg-obsidian-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 sm:w-52" />
+            </div>
+            <div id="store-catalog-slider" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
+            <div class="lg:col-span-4">
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Local / Tienda *</label>
+              <input type="text" id="visit-store" list="stores-datalist" required oninput="renderStoreCatalogBar()" placeholder="Ej: Local Easton / Metro Manquehue" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
+              <datalist id="stores-datalist"></datalist>
+            </div>
+
+            <div class="lg:col-span-3">
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">N° Orden de Trabajo (OT)</label>
+              <input type="text" id="visit-ot" placeholder="OT-20261202-001" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-cyan-300 font-semibold placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
+            </div>
+
+            <div class="lg:col-span-2">
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Fecha Visita *</label>
+              <input type="date" id="visit-date" required onchange="onVisitDateChange(this.value)" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-cyan-500" />
+            </div>
+
+            <div class="lg:col-span-3">
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Tipo de Visita</label>
+              <select id="visit-type" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-cyan-500">
+                <option value="Mantención Preventiva">Mantención Preventiva</option>
+                <option value="Mantención Correctiva">Mantención Correctiva</option>
+                <option value="Emergencia / Urgencia">Emergencia / Urgencia</option>
+                <option value="Levantamiento / Inspección">Levantamiento / Inspección</option>
+              </select>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="sm:col-span-2 space-y-2">
-              <div class="flex items-center justify-between">
-                <label class="block text-xs font-medium text-slate-300">Nombre o Código del Local *</label>
-                <span id="saved-stores-hint" class="text-[11px] text-cyan-400 font-medium">0 locales catalogados</span>
-              </div>
-
-              <input type="text" id="visit-store" list="stores-datalist" required oninput="renderStoreCatalogBar()" placeholder="Escribe el local (ej: Local Liston)... se cataloga solo al guardar" class="w-full bg-obsidian-950 border-2 border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
-              <datalist id="stores-datalist"></datalist>
-
-              <div class="bg-obsidian-950 border border-slate-800 rounded-xl p-2.5 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-semibold text-slate-400 flex items-center gap-1">
-                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-cyan-400"></i>
-                    Locales catalogados (desliza y toca)
-                  </span>
-                  <input type="text" id="store-catalog-search" oninput="renderStoreCatalogBar()" placeholder="Buscar local..." class="w-32 sm:w-44 bg-obsidian-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
-                </div>
-                <div id="store-catalog-slider" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-medium text-slate-300 mb-1.5">Número de OT *</label>
-              <input type="text" id="visit-ot" required class="w-full bg-obsidian-950 border border-cyan-500/50 rounded-xl px-3.5 py-2.5 text-cyan-300 font-semibold focus:outline-none focus:border-cyan-400" />
-            </div>
-
-            <div>
-              <label class="block text-xs font-medium text-slate-300 mb-1.5">Fecha de Visita *</label>
-              <input type="date" id="visit-date" required class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-blue-500" />
-            </div>
-
-            <div class="sm:col-span-2">
-              <label class="block text-xs font-medium text-slate-300 mb-1.5">Tipo de Atención</label>
-              <select id="visit-type" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-blue-500">
-                <option value="Mantención Preventiva">Mantención Preventiva</option>
-                <option value="Correctiva / Emergencia">Correctiva / Emergencia</option>
-                <option value="Inspección y Levantamiento">Inspección y Levantamiento</option>
-                <option value="Instalación / Mejora">Instalación / Mejora</option>
-              </select>
-            </div>
-
-            <div class="sm:col-span-2">
-              <label class="block text-xs font-medium text-slate-300 mb-1.5">Estado General al Retirarse</label>
-              <select id="visit-status" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-blue-500">
-                <option value="Local 100% Operativo">Local 100% Operativo</option>
-                <option value="Operativo con Observaciones">Operativo con Observaciones</option>
-                <option value="Pendiente Repuesto / Segunda Visita">Pendiente Repuesto / Segunda Visita</option>
-              </select>
-            </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1.5">Estado General del Local al Retirarse</label>
+            <select id="visit-status" class="w-full sm:max-w-md bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-cyan-500">
+              <option value="Local 100% Operativo">Local 100% Operativo</option>
+              <option value="Operativo con Observaciones">Operativo con Observaciones</option>
+              <option value="Requiere Seguimiento Urgente">Requiere Seguimiento Urgente</option>
+            </select>
           </div>
         </div>
 
         <!-- 2. Iluminación Interior -->
         <div class="bg-obsidian-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
             <div class="flex items-center gap-2.5">
               <div class="p-2 rounded-lg bg-amber-500/10 text-amber-400">
                 <i data-lucide="lightbulb" class="w-5 h-5"></i>
               </div>
               <div>
-                <h3 class="font-semibold text-white text-sm sm:text-base">2. Iluminación Interior (Separada)</h3>
-                <p class="text-xs text-slate-400">18W/24W embutidos o sobrepuestos, dicroicos, T5 (60/90/120), cinta LED y fuente</p>
+                <h3 class="font-semibold text-white text-sm sm:text-base">2. Iluminación Interior</h3>
+                <p class="text-xs text-slate-400">Selecciona cantidades y sector intervenido</p>
               </div>
             </div>
-            <span id="lighting-total-badge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">0 ítems</span>
+            <span id="lighting-total-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">0 ítems</span>
           </div>
 
-          <div id="lighting-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+          <div id="lighting-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
 
-          <div class="pt-1">
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Observación / Detalle de Iluminación Interior</label>
-            <input type="text" id="lighting-notes" placeholder="Ej: Cambio de paneles en pasillo y fuente cenefa..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1.5">Observaciones de Iluminación</label>
+            <input type="text" id="lighting-notes" placeholder="Ej: Se revisan circuitos y se normaliza encendido en sala..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
           </div>
         </div>
 
-        <!-- 3. Iluminación Exterior / Caluga -->
+        <!-- 3. Caluga Exterior -->
         <div class="bg-obsidian-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex items-center gap-2.5 border-b border-slate-800 pb-3">
             <div class="p-2 rounded-lg bg-cyan-500/10 text-cyan-400">
-              <i data-lucide="sun" class="w-5 h-5"></i>
+              <i data-lucide="signpost" class="w-5 h-5"></i>
             </div>
             <div>
-              <h3 class="font-semibold text-white text-sm sm:text-base">3. Iluminación Exterior y Caluga</h3>
-              <p class="text-xs text-slate-400">Cinta LED y transformador por separado</p>
+              <h3 class="font-semibold text-white text-sm sm:text-base">3. Caluga / Letrero Exterior</h3>
+              <p class="text-xs text-slate-400">Estado, cinta LED y transformadores</p>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+            <div class="md:col-span-5">
               <label class="block text-xs font-medium text-slate-300 mb-1.5">Estado de Caluga</label>
               <select id="caluga-status" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-cyan-500">
                 <option value="Sin intervención / Operativa">Sin intervención / Operativa</option>
-                <option value="Reparada y Encendida">Reparada y Encendida</option>
                 <option value="Cambio parcial de iluminación">Cambio parcial de iluminación</option>
-                <option value="Pendiente acceso / altura">Pendiente acceso / altura</option>
+                <option value="Cambio total de iluminación">Cambio total de iluminación</option>
+                <option value="Reparación eléctrica / Driver">Reparación eléctrica / Driver</option>
+                <option value="Pendiente por acceso / altura">Pendiente por acceso / altura</option>
               </select>
             </div>
 
-            <div class="bg-obsidian-950 border border-slate-800 rounded-xl p-3 flex items-center justify-between">
-              <div>
-                <div class="text-sm font-medium text-slate-200">Cinta LED Caluga</div>
-                <div class="text-[11px] text-slate-400">Metros</div>
-              </div>
-              <div class="flex items-center gap-2">
-                <button type="button" onclick="adjustSimpleCounter('caluga-cinta', -1)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold">-</button>
-                <input type="number" id="caluga-cinta" value="0" min="0" class="w-12 text-center bg-obsidian-900 border border-slate-700 rounded-lg py-1 font-semibold text-cyan-300" />
-                <button type="button" onclick="adjustSimpleCounter('caluga-cinta', 1)" class="w-8 h-8 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold">+</button>
+            <div class="md:col-span-3">
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Cinta LED (mts)</label>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="adjustSimpleCounter('caluga-cinta', -1)" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold">-</button>
+                <input type="number" id="caluga-cinta" value="0" min="0" class="w-full text-center bg-obsidian-950 border border-slate-700 rounded-xl py-2 font-semibold text-white" />
+                <button type="button" onclick="adjustSimpleCounter('caluga-cinta', 1)" class="w-10 h-10 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold">+</button>
               </div>
             </div>
 
-            <div class="bg-obsidian-950 border border-slate-800 rounded-xl p-3 flex items-center justify-between">
-              <div>
-                <div class="text-sm font-medium text-slate-200">Transformador Caluga</div>
-                <div class="text-[11px] text-slate-400">Unidades</div>
-              </div>
-              <div class="flex items-center gap-2">
-                <button type="button" onclick="adjustSimpleCounter('caluga-trafo', -1)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold">-</button>
-                <input type="number" id="caluga-trafo" value="0" min="0" class="w-12 text-center bg-obsidian-900 border border-slate-700 rounded-lg py-1 font-semibold text-cyan-300" />
-                <button type="button" onclick="adjustSimpleCounter('caluga-trafo', 1)" class="w-8 h-8 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold">+</button>
+            <div class="md:col-span-4">
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Transformador / Driver (unid.)</label>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="adjustSimpleCounter('caluga-trafo', -1)" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold">-</button>
+                <input type="number" id="caluga-trafo" value="0" min="0" class="w-full text-center bg-obsidian-950 border border-slate-700 rounded-xl py-2 font-semibold text-white" />
+                <button type="button" onclick="adjustSimpleCounter('caluga-trafo', 1)" class="w-10 h-10 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold">+</button>
               </div>
             </div>
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Detalle de Caluga Exterior</label>
-            <input type="text" id="caluga-notes" placeholder="Ej: Limpieza y cambio de cinta LED en caluga..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
+            <label class="block text-xs font-medium text-slate-300 mb-1.5">Detalle Caluga Exterior</label>
+            <input type="text" id="caluga-notes" placeholder="Ej: Limpieza interior, sellado y cambio de fuente 12V..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
           </div>
         </div>
 
-        <!-- 4. Electricidad y Enchufes -->
+        <!-- 4. Enchufes y Puntos Eléctricos -->
         <div class="bg-obsidian-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
             <div class="flex items-center gap-2.5">
               <div class="p-2 rounded-lg bg-purple-500/10 text-purple-400">
                 <i data-lucide="plug-zap" class="w-5 h-5"></i>
               </div>
               <div>
                 <h3 class="font-semibold text-white text-sm sm:text-base">4. Enchufes y Puntos Eléctricos</h3>
-                <p class="text-xs text-slate-400">Simple, doble, triple o macho indicando montaje y sector</p>
+                <p class="text-xs text-slate-400">Reparación o instalación de módulos</p>
               </div>
             </div>
-            <span id="outlets-total-badge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20">0 enchufes</span>
+            <span id="outlets-total-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">0 enchufes</span>
           </div>
 
           <div id="outlets-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
 
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Detalle Eléctrico / Tablero</label>
-            <input type="text" id="outlets-notes" placeholder="Ej: Cambio de enchufe triple volante en horno..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500" />
+            <label class="block text-xs font-medium text-slate-300 mb-1.5">Observaciones Enchufes / Tablero</label>
+            <input type="text" id="outlets-notes" placeholder="Ej: Se reaprietan bornes en tablero y se normaliza punto de caja..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500" />
           </div>
         </div>
 
@@ -300,27 +279,27 @@
               </div>
               <div>
                 <h3 class="font-semibold text-white text-sm sm:text-base">5. Gasfitería Menor</h3>
-                <p class="text-xs text-slate-400">Sifones, llaves angulares/paso, flexibles, uniones y detalles</p>
+                <p class="text-xs text-slate-400">Sifones, llaves angulares, flexibles y grifería</p>
               </div>
             </div>
-            <button type="button" onclick="addPlumbingItem()" class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold flex items-center gap-1.5">
+            <button type="button" onclick="addPlumbingItem()" class="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow">
               <i data-lucide="plus" class="w-4 h-4"></i>
-              Agregar Gasfitería
+              <span>Agregar Ítem</span>
             </button>
           </div>
 
           <div id="plumbing-list" class="space-y-3"></div>
           <div id="plumbing-empty" class="text-center py-4 text-xs text-slate-500 border border-dashed border-slate-800 rounded-xl">
-            Sin trabajos de gasfitería registrados en esta visita.
+            Sin intervenciones de gasfitería agregadas. Pulsa "Agregar Ítem" si realizaste cambios.
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Observación General de Gasfitería</label>
-            <input type="text" id="plumbing-notes" placeholder="Ej: Cambio de sifón bajo lavamanos y llave de paso sin filtraciones..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-teal-500" />
+            <label class="block text-xs font-medium text-slate-300 mb-1.5">Observaciones Generales Gasfitería</label>
+            <input type="text" id="plumbing-notes" placeholder="Ej: Sin filtraciones tras prueba hidráulica..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-teal-500" />
           </div>
         </div>
 
-        <!-- 6. Equipos de Frío / Máquinas Hussmann y/o Ventus -->
+        <!-- 6. Máquinas Hussmann y/o Ventus -->
         <div class="bg-obsidian-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div class="flex items-center gap-2.5">
@@ -328,19 +307,19 @@
                 <i data-lucide="snowflake" class="w-5 h-5"></i>
               </div>
               <div>
-                <h3 class="font-semibold text-white text-sm sm:text-base">6. Limpieza Máquinas Hussmann y/o Ventus</h3>
-                <p class="text-xs text-slate-400">Selecciona marca Hussmann, Ventus o ambas y registra las tareas</p>
+                <h3 class="font-semibold text-white text-sm sm:text-base">6. Máquinas Hussmann y/o Ventus</h3>
+                <p class="text-xs text-slate-400">Limpieza de condensador, drenajes y control de temperatura</p>
               </div>
             </div>
-            <button type="button" onclick="addColdMachine()" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold flex items-center gap-1.5">
+            <button type="button" onclick="addColdMachine()" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow">
               <i data-lucide="plus" class="w-4 h-4"></i>
-              Agregar Máquina
+              <span>Agregar Equipo Frío</span>
             </button>
           </div>
 
           <div id="cold-list" class="space-y-3"></div>
           <div id="cold-empty" class="text-center py-4 text-xs text-slate-500 border border-dashed border-slate-800 rounded-xl">
-            No hay máquinas Hussmann o Ventus agregadas en esta visita.
+            Sin equipos de frío registrados en esta visita. Pulsa "Agregar Equipo Frío" para añadir.
           </div>
         </div>
 
@@ -352,13 +331,13 @@
             </div>
             <div>
               <h3 class="font-semibold text-white text-sm sm:text-base">7. Revisión de Extintores</h3>
-              <p class="text-xs text-slate-400">Vigencia, recambio en visita o alerta</p>
+              <p class="text-xs text-slate-400">Control de carga, manómetro y vigencia</p>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label class="block text-xs font-medium text-slate-300 mb-1.5">Estado de Extintores</label>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+            <div class="md:col-span-5">
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Estado Extintores</label>
               <select id="ext-status" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-rose-500">
                 <option value="Vigentes y con carga al día">Vigentes y con carga al día</option>
                 <option value="Cambiados / Recargados en visita">Cambiados / Recargados en visita</option>
@@ -367,19 +346,23 @@
               </select>
             </div>
 
-            <div>
-              <label class="block text-xs font-medium text-slate-300 mb-1.5">Cantidad</label>
-              <input type="number" id="ext-qty" min="0" value="0" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-rose-500" />
+            <div class="md:col-span-3">
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Cantidad (unid.)</label>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="adjustSimpleCounter('ext-qty', -1)" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold">-</button>
+                <input type="number" id="ext-qty" value="0" min="0" class="w-full text-center bg-obsidian-950 border border-slate-700 rounded-xl py-2 font-semibold text-white" />
+                <button type="button" onclick="adjustSimpleCounter('ext-qty', 1)" class="w-10 h-10 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold">+</button>
+              </div>
             </div>
 
-            <div>
-              <label class="block text-xs font-medium text-slate-300 mb-1.5">Observación / Detalle</label>
-              <input type="text" id="ext-notes" placeholder="Ej: Se cambió extintor PQS 6kg en bodega..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-rose-500" />
+            <div class="md:col-span-4">
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Detalle / Vencimiento</label>
+              <input type="text" id="ext-notes" placeholder="Ej: PQS 6kg sala y CO2 tablero OK" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-rose-500" />
             </div>
           </div>
         </div>
 
-        <!-- 8. Detalles Pendientes -->
+        <!-- 8. Pendientes y Comentarios Adicionales -->
         <div class="bg-obsidian-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div class="flex items-center gap-2.5">
@@ -387,38 +370,28 @@
                 <i data-lucide="alert-triangle" class="w-5 h-5"></i>
               </div>
               <div>
-                <h3 class="font-semibold text-white text-sm sm:text-base">8. Detalles Pendientes / Lo que Falta</h3>
-                <p class="text-xs text-slate-400">Trabajos faltantes o repuestos para próxima visita</p>
+                <h3 class="font-semibold text-white text-sm sm:text-base">8. Pendientes y Seguimiento</h3>
+                <p class="text-xs text-slate-400">Trabajos faltantes o materiales requeridos para próxima visita</p>
               </div>
             </div>
-            <button type="button" onclick="addPendingItem()" class="px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-semibold flex items-center gap-1.5">
+            <button type="button" onclick="addPendingItem()" class="px-3 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow">
               <i data-lucide="plus" class="w-4 h-4"></i>
-              Agregar Pendiente
+              <span>Agregar Pendiente</span>
             </button>
           </div>
 
           <div id="pending-list" class="space-y-3"></div>
           <div id="pending-empty" class="text-center py-4 text-xs text-slate-500 border border-dashed border-slate-800 rounded-xl">
-            Sin pendientes registrados.
+            Sin pendientes estructurados. Pulsa "Agregar Pendiente" si quedó algo por resolver.
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1.5">Comentarios Adicionales / Nota Rápida (Opcional)</label>
+            <textarea id="extra-comments" rows="2" placeholder="Escribe aquí cualquier observación extra o detalle que falte..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-orange-500"></textarea>
           </div>
         </div>
 
-        <!-- 8B. Comentarios Adicionales / Nota Extra Opcional -->
-        <div class="bg-obsidian-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
-          <div class="flex items-center gap-2.5 border-b border-slate-800 pb-3">
-            <div class="p-2 rounded-lg bg-cyan-500/10 text-cyan-400">
-              <i data-lucide="message-square-plus" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <h3 class="font-semibold text-white text-sm sm:text-base">Comentarios Adicionales / Nota Extra (Opcional)</h3>
-              <p class="text-xs text-slate-400">Puedes decidir si se muestra o no en WhatsApp y en el PDF desde la pestaña Informe</p>
-            </div>
-          </div>
-
-          <textarea id="extra-comments" rows="2" placeholder="Ej: Falta coordinar acceso de altura para caluga o comprar repuesto específico..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"></textarea>
-        </div>
-
-        <!-- 9. Evidencia Fotográfica (Ilimitada + Proporción Real) -->
+        <!-- 9. Evidencia Fotográfica -->
         <div class="bg-obsidian-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div class="flex items-center gap-2.5">
@@ -426,13 +399,14 @@
                 <i data-lucide="camera" class="w-5 h-5"></i>
               </div>
               <div>
-                <h3 class="font-semibold text-white text-sm sm:text-base">9. Evidencia Fotográfica (10+ fotos con calce exacto)</h3>
-                <p class="text-xs text-slate-400" id="photos-counter-hint">0 fotos cargadas — Verticales y horizontales calzan sin deformarse en el PDF</p>
+                <h3 class="font-semibold text-white text-sm sm:text-base">9. Evidencia Fotográfica</h3>
+                <p id="photos-counter-hint" class="text-xs text-slate-400">0 foto(s) cargada(s) — Verticales y horizontales calzan sin deformarse en el PDF</p>
               </div>
             </div>
-            <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5">
-              <i data-lucide="image-plus" class="w-4 h-4"></i>
-              <span>Subir / Tomar Fotos</span>
+
+            <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow">
+              <i data-lucide="camera" class="w-4 h-4"></i>
+              <span>Adjuntar / Tomar Fotos</span>
               <input type="file" id="photo-input" accept="image/*" multiple class="hidden" onchange="handlePhotoUpload(event)" />
             </label>
           </div>
@@ -805,7 +779,6 @@
       return encodeURIComponent(String(name || '').trim().toLowerCase());
     }
 
-    // Guarda visitas en Firestore; si hay 10-20 fotos y superan ~850KB, respalda metadata en Firestore sin fallar por límite 1MB
     window.syncVisitToCloud = async function(visitObj) {
       if (!cloudReady || !db || !visitObj?.id) {
         if (window.showToast) window.showToast('Guardado local listo; esperando conexión a Firebase', 'error');
@@ -813,18 +786,38 @@
       }
       try {
         const cleanPayload = JSON.parse(JSON.stringify(visitObj));
+        const allPhotos = Array.isArray(cleanPayload.photos) ? [...cleanPayload.photos] : [];
+        cleanPayload.photoCount = allPhotos.length;
         const rawSize = JSON.stringify(cleanPayload).length;
 
-        if (rawSize > 850000 && Array.isArray(cleanPayload.photos) && cleanPayload.photos.length > 0) {
-          cleanPayload.photosCloudOmitted = cleanPayload.photos.length;
+        if (rawSize > 800000 && allPhotos.length > 0) {
+          cleanPayload.photosChunked = true;
           cleanPayload.photos = [];
+          await setDoc(doc(db, 'visits', cleanPayload.id), cleanPayload);
+
+          const photosCol = collection(db, 'visits', cleanPayload.id, 'photos');
+          const existingSnap = await getDocs(photosCol);
+          const keepIds = new Set(allPhotos.map(p => p.id));
+
+          for (const d of existingSnap.docs) {
+            if (!keepIds.has(d.id)) {
+              await deleteDoc(doc(db, 'visits', cleanPayload.id, 'photos', d.id));
+            }
+          }
+
+          for (let idx = 0; idx < allPhotos.length; idx++) {
+            const photo = allPhotos[idx];
+            await setDoc(doc(db, 'visits', cleanPayload.id, 'photos', photo.id), {
+              ...photo,
+              index: idx
+            });
+          }
+        } else {
+          cleanPayload.photosChunked = false;
+          await setDoc(doc(db, 'visits', cleanPayload.id), cleanPayload);
         }
 
-        await setDoc(doc(db, 'visits', cleanPayload.id), cleanPayload);
         setCloudBadge('ok', 'Firebase sincronizado');
-        if (cleanPayload.photosCloudOmitted && window.showToast) {
-          window.showToast(`Sincronizado en Firebase (${cleanPayload.photosCloudOmitted} fotos quedan listas en el PDF local)`);
-        }
         return true;
       } catch (err) {
         console.error('Error guardando visita en Firestore:', err);
@@ -834,9 +827,30 @@
       }
     };
 
+    window.fetchCloudVisitPhotos = async function(visitId) {
+      if (!cloudReady || !db || !visitId) return [];
+      try {
+        const snap = await getDocs(collection(db, 'visits', visitId, 'photos'));
+        const list = [];
+        snap.forEach(d => {
+          const data = d.data();
+          if (data?.dataUrl) list.push(data);
+        });
+        list.sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
+        return list.map(({ index, ...rest }) => rest);
+      } catch (err) {
+        console.error('Error recuperando fotos desde Firestore:', err);
+        return [];
+      }
+    };
+
     window.deleteVisitFromCloud = async function(id) {
       if (!cloudReady || !db || !id) return false;
       try {
+        const photosSnap = await getDocs(collection(db, 'visits', id, 'photos'));
+        for (const d of photosSnap.docs) {
+          await deleteDoc(doc(db, 'visits', id, 'photos', d.id));
+        }
         await deleteDoc(doc(db, 'visits', id));
         setCloudBadge('ok', 'Firebase sincronizado');
         return true;
@@ -886,7 +900,8 @@
         if (res) ok++; else fail++;
       }
       for (const v of (visitsArr || [])) {
-        const res = await window.syncVisitToCloud(v);
+        const fullVisit = window.getFullVisitWithPhotos ? await window.getFullVisitWithPhotos(v.id) : v;
+        const res = await window.syncVisitToCloud(fullVisit || v);
         if (res) ok++; else fail++;
       }
       return { ok, fail };
@@ -1010,6 +1025,9 @@
 
     const STORAGE_KEY = 'MantencionProEDX_Visits_PERMANENT';
     const STORES_KEY = 'MantencionProEDX_Stores_PERMANENT';
+    const IDB_NAME = 'MantencionProEDX_IDB';
+    const IDB_VERSION = 1;
+    const IDB_STORE = 'visits';
 
     let visits = [];
     let savedStores = [];
@@ -1026,6 +1044,107 @@
     let doughnutChartInstance = null;
 
     let sigCanvas, sigCtx, isDrawing = false, hasSignature = false;
+
+    function openIDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('IndexedDB no disponible'));
+        const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const idb = e.target.result;
+          if (!idb.objectStoreNames.contains(IDB_STORE)) {
+            idb.createObjectStore(IDB_STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbPutVisit(visitObj) {
+      if (!visitObj?.id) return;
+      try {
+        const idb = await openIDB();
+        await new Promise((resolve, reject) => {
+          const tx = idb.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(JSON.parse(JSON.stringify(visitObj)));
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {
+        console.warn('No se pudo escribir en IndexedDB:', e);
+      }
+    }
+
+    async function idbGetVisit(id) {
+      if (!id) return null;
+      try {
+        const idb = await openIDB();
+        return await new Promise((resolve, reject) => {
+          const tx = idb.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(id);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function idbGetAllVisits() {
+      try {
+        const idb = await openIDB();
+        return await new Promise((resolve, reject) => {
+          const tx = idb.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    async function idbDeleteVisit(id) {
+      if (!id) return;
+      try {
+        const idb = await openIDB();
+        await new Promise((resolve, reject) => {
+          const tx = idb.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {}
+    }
+
+    async function ensureVisitPhotosLoaded(v) {
+      if (!v) return null;
+      if (Array.isArray(v.photos) && v.photos.length > 0) return v;
+
+      const expectedCount = v.photoCount || v.photosCloudOmitted || 0;
+      const fromIdb = await idbGetVisit(v.id);
+      if (fromIdb && Array.isArray(fromIdb.photos) && fromIdb.photos.length > 0) {
+        v.photos = fromIdb.photos;
+        v.photoCount = fromIdb.photos.length;
+        return v;
+      }
+
+      if ((expectedCount > 0 || v.photosChunked) && window.fetchCloudVisitPhotos) {
+        const cloudPhotos = await window.fetchCloudVisitPhotos(v.id);
+        if (cloudPhotos.length > 0) {
+          v.photos = cloudPhotos;
+          v.photoCount = cloudPhotos.length;
+          await idbPutVisit(v);
+        }
+      }
+      return v;
+    }
+
+    window.getFullVisitWithPhotos = async function(id) {
+      const v = visits.find(x => x.id === id);
+      if (!v) return null;
+      return await ensureVisitPhotosLoaded(v);
+    };
 
     window.getLocalStores = () => savedStores;
     window.getLocalVisits = () => visits;
@@ -1047,6 +1166,13 @@
           loadReportVisit(visits[0].id);
         }
       }
+      if (!document.getElementById('editing-id').value) {
+        const currentDate = document.getElementById('visit-date')?.value;
+        const otInput = document.getElementById('visit-ot');
+        if (otInput && visits.some(v => v.ot === otInput.value)) {
+          otInput.value = generateNextOT(currentDate);
+        }
+      }
     }
 
     window.applyCloudData = function(cloudStores, cloudVisits) {
@@ -1066,18 +1192,19 @@
         visits.forEach(v => mapById.set(v.id, v));
         cloudVisits.forEach(cv => {
           const localMatch = mapById.get(cv.id);
-          // Preservar fotos locales si en la nube se omitieron por peso > 850KB
           if ((!cv.photos || cv.photos.length === 0) && localMatch?.photos?.length > 0) {
             cv.photos = localMatch.photos;
           }
+          if (!cv.photoCount) {
+            cv.photoCount = (cv.photos || []).length || localMatch?.photoCount || cv.photosCloudOmitted || 0;
+          }
           mapById.set(cv.id, cv);
+          if (cv.photos && cv.photos.length > 0) {
+            idbPutVisit(cv);
+          }
         });
         visits = Array.from(mapById.values()).sort((a, b) => String(b.id).localeCompare(String(a.id)));
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(visits));
-        } catch (e) {
-          console.warn('Límite localStorage alcanzado al guardar fotos pesadas:', e);
-        }
+        saveSlimVisitsToLocalStorage();
       }
 
       visits.forEach(v => {
@@ -1096,14 +1223,16 @@
         if ((!lv.photos || lv.photos.length === 0) && prev?.photos?.length > 0) {
           lv.photos = prev.photos;
         }
+        if (!lv.photoCount) {
+          lv.photoCount = (lv.photos || []).length || prev?.photoCount || lv.photosCloudOmitted || 0;
+        }
+        if (lv.photos && lv.photos.length > 0) {
+          idbPutVisit(lv);
+        }
         return lv;
       }).sort((a, b) => String(b.id).localeCompare(String(a.id)));
 
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(visits));
-      } catch (e) {
-        console.warn('Límite localStorage alcanzado:', e);
-      }
+      saveSlimVisitsToLocalStorage();
 
       visits.forEach(v => {
         if (v.store && !savedStores.some(s => s.toLowerCase() === v.store.toLowerCase())) {
@@ -1148,8 +1277,28 @@
 
     function generateNextOT(dateStr) {
       const cleanDate = (dateStr || new Date().toISOString().split('T')[0]).replace(/-/g, '');
-      const seq = String(visits.length + 1).padStart(3, '0');
+      let maxSeq = visits.length;
+      visits.forEach(v => {
+        const match = String(v.ot || '').match(/-(\d{1,5})$/);
+        if (match) {
+          const num = parseInt(match[1], 10);
+          if (!Number.isNaN(num) && num > maxSeq) maxSeq = num;
+        }
+      });
+      const seq = String(maxSeq + 1).padStart(3, '0');
       return `OT-${cleanDate}-${seq}`;
+    }
+
+    function onVisitDateChange(newDate) {
+      if (!document.getElementById('editing-id').value && newDate) {
+        const currentOt = document.getElementById('visit-ot').value || '';
+        const match = currentOt.match(/^OT-\d{8}-(\d+)$/);
+        if (match) {
+          document.getElementById('visit-ot').value = `OT-${newDate.replace(/-/g, '')}-${match[1]}`;
+        } else {
+          document.getElementById('visit-ot').value = generateNextOT(newDate);
+        }
+      }
     }
 
     function getTimeGreeting() {
@@ -1184,7 +1333,6 @@
       }, 2000);
     }
 
-    // ==================== STORES CATALOG & SLIDER ====================
     function loadStores() {
       const raw = localStorage.getItem(STORES_KEY);
       savedStores = raw ? JSON.parse(raw) : [];
@@ -1307,7 +1455,6 @@
       }
     }
 
-    // ==================== NAVIGATION ====================
     function switchView(view) {
       ['form', 'history', 'inventory', 'report'].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
@@ -1330,7 +1477,6 @@
       lucide.createIcons();
     }
 
-    // ==================== CATALOG ====================
     function renderLightingCatalog() {
       const grid = document.getElementById('lighting-catalog-grid');
       grid.innerHTML = LIGHTING_CATALOG.map(item => `
@@ -1408,7 +1554,6 @@
       document.getElementById('outlets-total-badge').textContent = `${outletSum} enchufes`;
     }
 
-    // ==================== PLUMBING (GASFITERÍA MENOR) ====================
     function addPlumbingItem(data = null) {
       plumbingItems.push({
         id: data?.id || 'pl_' + Date.now() + Math.random().toString(36).slice(2, 6),
@@ -1456,7 +1601,6 @@
       lucide.createIcons();
     }
 
-    // ==================== COLD MACHINES (HUSSMANN Y/O VENTUS) ====================
     function addColdMachine(data = null) {
       coldItems.push({
         id: data?.id || 'c_' + Date.now() + Math.random().toString(36).slice(2, 6),
@@ -1521,7 +1665,6 @@
       lucide.createIcons();
     }
 
-    // ==================== PENDINGS ====================
     function addPendingItem(data = null) {
       pendingItems.push({
         id: data?.id || 'p_' + Date.now() + Math.random().toString(36).slice(2, 6),
@@ -1569,7 +1712,6 @@
       lucide.createIcons();
     }
 
-    // ==================== PHOTOS (MULTI-UPLOAD + PROPORCIÓN EXACTA) ====================
     async function handlePhotoUpload(event) {
       const files = Array.from(event.target.files || []);
       if (!files.length) return;
@@ -1607,7 +1749,6 @@
             let w = img.width;
             let h = img.height;
 
-            // Escalar según el lado mayor para respetar tanto fotos verticales como horizontales
             if (w >= h && w > maxSide) {
               h = Math.round((h * maxSide) / w);
               w = maxSide;
@@ -1688,7 +1829,6 @@
       lucide.createIcons();
     }
 
-    // ==================== SIGNATURE ====================
     function initSignaturePad() {
       sigCanvas = document.getElementById('signature-pad');
       sigCtx = sigCanvas.getContext('2d');
@@ -1770,7 +1910,45 @@
       img.src = dataUrl;
     }
 
-    // ==================== VISITS CRUD ====================
+    function saveSlimVisitsToLocalStorage() {
+      const metadataList = visits.map(v => ({
+        ...v,
+        photoCount: (v.photos || []).length || v.photoCount || v.photosCloudOmitted || 0,
+        photos: []
+      }));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(metadataList));
+      } catch (e) {
+        console.warn('Error guardando índice en localStorage:', e);
+      }
+    }
+
+    async function hydrateVisitsFromIDB() {
+      const idbVisits = await idbGetAllVisits();
+      if (!idbVisits || idbVisits.length === 0) return;
+
+      const mapById = new Map();
+      visits.forEach(v => mapById.set(v.id, v));
+      idbVisits.forEach(iv => {
+        const cur = mapById.get(iv.id);
+        if (cur) {
+          if (iv.photos && iv.photos.length > 0) {
+            cur.photos = iv.photos;
+            cur.photoCount = iv.photos.length;
+          }
+          if (iv.reception?.signature && !cur.reception?.signature) {
+            cur.reception.signature = iv.reception.signature;
+          }
+        } else {
+          iv.photoCount = (iv.photos || []).length || iv.photoCount || 0;
+          mapById.set(iv.id, iv);
+        }
+      });
+
+      visits = Array.from(mapById.values()).sort((a, b) => String(b.id).localeCompare(String(a.id)));
+      refreshAllViewsAfterCloudChange();
+    }
+
     function loadVisits() {
       let raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
@@ -1784,12 +1962,17 @@
       if (raw) {
         visits = JSON.parse(raw);
         visits.forEach(v => {
+          if (!v.photoCount) v.photoCount = (v.photos || []).length || v.photosCloudOmitted || 0;
+          if (v.photos && v.photos.length > 0) {
+            idbPutVisit(v);
+          }
           if (v.store && !savedStores.some(s => s.toLowerCase() === v.store.toLowerCase())) {
             savedStores.push(v.store);
           }
         });
         localStorage.setItem(STORES_KEY, JSON.stringify(savedStores));
         syncStoresUI();
+        saveSlimVisitsToLocalStorage();
       } else {
         const today = new Date().toISOString().split('T')[0];
         const cleanDate = today.replace(/-/g, '');
@@ -1813,24 +1996,24 @@
           pendings: [],
           extraComments: '',
           photos: [],
+          photoCount: 0,
           reception: { name: 'Nathalie Bavestrello', role: 'Jefe(a) de Tienda', notes: 'Conforme con los trabajos realizados en tienda.', signature: null }
         }];
         persistVisits();
         registerStoreAuto('Local Easton');
       }
       updateHistoryBadge();
+      hydrateVisitsFromIDB();
     }
 
     function persistVisits() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(visits));
-      } catch (e) {
-        // Si hay muchas fotos pesadas en varias visitas antiguas, conservar el historial sin fotos antiguas en localStorage
-        const slim = visits.map((v, idx) => idx === 0 ? v : { ...v, photos: [] });
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(slim));
-        } catch (_) {}
-      }
+      visits.forEach(v => {
+        if (!v.photoCount) v.photoCount = (v.photos || []).length;
+        if (v.photos && v.photos.length > 0) {
+          idbPutVisit(v);
+        }
+      });
+      saveSlimVisitsToLocalStorage();
       updateHistoryBadge();
       renderStoreCatalogBar();
       renderHistoryStoreSlider();
@@ -1846,8 +2029,12 @@
       const editingId = document.getElementById('editing-id').value;
       const storeName = document.getElementById('visit-store').value.trim();
       const visitDate = document.getElementById('visit-date').value;
-      const otNumber = (document.getElementById('visit-ot').value || '').trim() || generateNextOT(visitDate);
+      let otNumber = (document.getElementById('visit-ot').value || '').trim() || generateNextOT(visitDate);
       if (!storeName) return showToast('Ingresa el local', 'error');
+
+      if (!editingId && visits.some(v => v.ot === otNumber)) {
+        otNumber = generateNextOT(visitDate);
+      }
 
       registerStoreAuto(storeName);
 
@@ -1893,6 +2080,7 @@
         pendings: pendingItems.filter(p => p.descripcion.trim()),
         extraComments: document.getElementById('extra-comments').value.trim(),
         photos: [...photoItems],
+        photoCount: photoItems.length,
         reception: {
           name: document.getElementById('rec-name').value.trim(),
           role: document.getElementById('rec-role').value,
@@ -1910,6 +2098,7 @@
         showToast(`Visita ${otNumber} guardada y enviada a Firebase`);
       }
 
+      await idbPutVisit(visitObj);
       persistVisits();
       if (window.syncVisitToCloud) {
         await window.syncVisitToCloud(visitObj);
@@ -1957,9 +2146,11 @@
       if (notify) showToast('Formulario limpio');
     }
 
-    function editVisit(id) {
+    async function editVisit(id) {
       const v = visits.find(x => x.id === id);
       if (!v) return;
+      await ensureVisitPhotosLoaded(v);
+
       resetForm(false);
       document.getElementById('editing-id').value = v.id;
       document.getElementById('form-mode-title').textContent = `Editando — ${v.store}`;
@@ -2025,6 +2216,7 @@
     async function deleteVisit(id) {
       if (!confirm('¿Eliminar esta visita?')) return;
       visits = visits.filter(v => v.id !== id);
+      await idbDeleteVisit(id);
       persistVisits();
       renderHistory();
       showToast('Visita eliminada');
@@ -2037,7 +2229,6 @@
       switchView('report');
     }
 
-    // ==================== HISTORY ====================
     function toggleVisitDetails(id) {
       const box = document.getElementById(`detail-box-${id}`);
       const label = document.getElementById(`detail-btn-text-${id}`);
@@ -2093,7 +2284,7 @@
         const plumbCount = (v.plumbing || []).length;
         const coldArr = v.cold || v.ventus || [];
         const pendCount = (v.pendings || []).length;
-        const photoCount = (v.photos || []).length || v.photosCloudOmitted || 0;
+        const photoCount = (v.photos || []).length || v.photoCount || v.photosCloudOmitted || 0;
 
         return `
           <div class="bg-obsidian-900 border border-slate-800 rounded-2xl p-4 space-y-3">
@@ -2163,7 +2354,6 @@
       lucide.createIcons();
     }
 
-    // ==================== PRIVATE INVENTORY & CHARTS ====================
     function populateInventoryFilters() {
       const monthSel = document.getElementById('inv-month-filter');
       const curMonth = monthSel.value;
@@ -2318,7 +2508,6 @@
       }).join('');
     }
 
-    // ==================== REPORT & WHATSAPP ====================
     function populateReportSelector() {
       const sel = document.getElementById('report-visit-selector');
       if (visits.length === 0) {
@@ -2482,7 +2671,7 @@
       return lines.join('\n');
     }
 
-    function loadReportVisit(id) {
+    async function loadReportVisit(id) {
       currentReportId = id;
       customWhatsAppText = null;
       const v = visits.find(x => x.id === id);
@@ -2491,6 +2680,8 @@
         document.getElementById('report-toggles-container').innerHTML = '';
         return;
       }
+
+      await ensureVisitPhotosLoaded(v);
 
       const coldArr = v.cold || v.ventus || [];
       const plumbArr = v.plumbing || [];
@@ -2766,7 +2957,6 @@
       navigator.clipboard.writeText(text).then(() => showToast('Mensaje copiado')).catch(() => showToast('Error al copiar', 'error'));
     }
 
-    // ==================== GENERACIÓN PDF NATIVA CON CALCE PROPORCIONAL EXACTO ====================
     async function downloadDirectPDF() {
       const v = visits.find(x => x.id === currentReportId);
       if (!v) return;
@@ -2781,8 +2971,9 @@
       btn.innerHTML = `Generando PDF...`;
 
       try {
+        await ensureVisitPhotosLoaded(v);
         const { jsPDF } = window.jspdf;
-        const doc = new jsPDF({ unit: 'mm', format: 'letter', orientation: 'portrait' }); // 215.9mm x 279.4mm
+        const doc = new jsPDF({ unit: 'mm', format: 'letter', orientation: 'portrait' });
         const pageW = doc.internal.pageSize.getWidth();
         const pageH = doc.internal.pageSize.getHeight();
         const margin = 14;
@@ -2814,7 +3005,6 @@
           const rowPadY = 2.2;
           const lineH = 4;
 
-          // Header
           ensureSpace(8);
           doc.setFillColor(241, 245, 249);
           doc.setDrawColor(203, 213, 225);
@@ -2831,7 +3021,6 @@
           });
           y += 6.5;
 
-          // Rows
           doc.setFont('helvetica', 'normal');
           doc.setFontSize(8);
           rows.forEach(row => {
@@ -2856,7 +3045,7 @@
         };
 
         const drawNoteBox = (label, text, bgRgb = [248, 250, 252], borderRgb = [226, 232, 240]) => {
-          const fullText = `${label} ${text}`;
+          const fullText = `${label} ${text}`.trim();
           const lines = doc.splitTextToSize(fullText, contentW - 6);
           const boxH = lines.length * 4 + 4.5;
           ensureSpace(boxH + 2);
@@ -2870,7 +3059,6 @@
           y += boxH + 4;
         };
 
-        // ENCABEZADO EJECUTIVO
         doc.setFillColor(15, 23, 42);
         doc.rect(margin, y, contentW, 22, 'F');
         doc.setTextColor(56, 189, 248);
@@ -2890,7 +3078,6 @@
         doc.text(v.status, margin + contentW - 4, y + 13.5, { align: 'right' });
         y += 26;
 
-        // FICHA DEL LOCAL
         doc.setFillColor(248, 250, 252);
         doc.setDrawColor(203, 213, 225);
         doc.rect(margin, y, contentW, 13, 'FD');
@@ -2911,7 +3098,6 @@
         doc.text('Mantención EDX', margin + 135, y + 10.2);
         y += 18;
 
-        // 1. ILUMINACIÓN INTERIOR
         const activeLights = (v.lighting || []).filter(i => reportVisibility.lighting && reportVisibility.lightingItems[i.id]);
         if (reportVisibility.lighting && (activeLights.length > 0 || v.lightingNotes)) {
           drawSectionHeader('1. Iluminación Interior');
@@ -2925,14 +3111,12 @@
           if (v.lightingNotes) drawNoteBox('Detalle:', v.lightingNotes);
         }
 
-        // 2. CALUGA EXTERIOR
         if (reportVisibility.caluga) {
           drawSectionHeader('2. Caluga Exterior');
           const calugaSummary = `Estado: ${v.caluga?.status || ''}  |  Cinta LED: ${v.caluga?.cinta || 0} mts  |  Transformador: ${v.caluga?.trafo || 0} unid.${v.caluga?.notes ? '  —  Detalle: ' + v.caluga.notes : ''}`;
           drawNoteBox('', calugaSummary);
         }
 
-        // 3. ENCHUFES
         const activeOutlets = (v.outlets || []).filter(i => reportVisibility.outlets && reportVisibility.outletsItems[i.id]);
         if (reportVisibility.outlets && (activeOutlets.length > 0 || v.outletsNotes)) {
           drawSectionHeader('3. Enchufes y Puntos Eléctricos');
@@ -2946,7 +3130,6 @@
           if (v.outletsNotes) drawNoteBox('Detalle:', v.outletsNotes);
         }
 
-        // 4. GASFITERÍA MENOR
         const activePlumbing = (v.plumbing || []).filter(i => reportVisibility.plumbing && reportVisibility.plumbingItems[i.id]);
         if (reportVisibility.plumbing && (activePlumbing.length > 0 || v.plumbingNotes)) {
           drawSectionHeader('4. Gasfitería Menor');
@@ -2960,7 +3143,6 @@
           if (v.plumbingNotes) drawNoteBox('Detalle:', v.plumbingNotes);
         }
 
-        // 5. EQUIPOS DE FRÍO
         const coldArr = v.cold || v.ventus || [];
         const activeCold = coldArr.filter(i => reportVisibility.cold && reportVisibility.coldItems[i.id]);
         if (reportVisibility.cold && activeCold.length > 0) {
@@ -2972,14 +3154,12 @@
           );
         }
 
-        // 6. EXTINTORES
         if (reportVisibility.extinguishers) {
           drawSectionHeader('6. Revisión de Extintores');
           const extTxt = `Estado: ${v.extinguishers?.status || ''} (${v.extinguishers?.qty || 0} unid.)${v.extinguishers?.notes ? '  —  Detalle: ' + v.extinguishers.notes : ''}`;
           drawNoteBox('', extTxt);
         }
 
-        // 7. PENDIENTES
         const activePendings = (v.pendings || []).filter(i => reportVisibility.pendings && reportVisibility.pendingItems[i.id]);
         if (reportVisibility.pendings && activePendings.length > 0) {
           drawSectionHeader('7. Pendientes / Seguimiento', [154, 52, 18]);
@@ -2990,21 +3170,19 @@
           );
         }
 
-        // COMENTARIOS ADICIONALES
         if (reportVisibility.extraComments && (v.extraComments || '').trim()) {
           drawSectionHeader('Comentarios Adicionales / Lo que Falta', [14, 116, 144]);
           drawNoteBox('', v.extraComments.trim(), [236, 254, 255], [165, 243, 252]);
         }
 
-        // 8. EVIDENCIA FOTOGRÁFICA CON CALCE PROPORCIONAL EXACTO (SIN ESTIRAR NI RECORTAR)
         const activePhotos = (v.photos || []).filter(i => reportVisibility.photos && reportVisibility.photoItems[i.id]);
         if (reportVisibility.photos && activePhotos.length > 0) {
           drawSectionHeader(`8. Evidencia Fotográfica (${activePhotos.length} foto(s))`);
 
           const gapCols = 6;
-          const cellW = (contentW - gapCols) / 2; // ~90.95mm por columna
-          const cellImgH = 64;                    // Alto de caja de imagen
-          const captionH = 9;                     // Pie de foto
+          const cellW = (contentW - gapCols) / 2;
+          const cellImgH = 64;
+          const captionH = 9;
           const totalCellH = cellImgH + captionH;
           const gapRows = 5;
 
@@ -3017,13 +3195,11 @@
               ensureSpace(totalCellH + 2);
             }
 
-            // Marco limpio de la celda fotográfica
             doc.setFillColor(248, 250, 252);
             doc.setDrawColor(203, 213, 225);
             doc.setLineWidth(0.3);
             doc.rect(cellX, y, cellW, totalCellH, 'FD');
 
-            // Obtener dimensiones reales de la foto (si viene de una visita antigua sin width/height, las mide al vuelo)
             let imgW = p.width;
             let imgH = p.height;
             if (!imgW || !imgH) {
@@ -3032,7 +3208,6 @@
               imgH = dims.height;
             }
 
-            // Escala proporcional exacta (object-fit: contain) dentro de cellW x cellImgH
             const pad = 1.5;
             const maxW = cellW - pad * 2;
             const maxH = cellImgH - pad * 2;
@@ -3044,7 +3219,6 @@
 
             doc.addImage(p.dataUrl, 'JPEG', offsetX, offsetY, renderW, renderH, undefined, 'FAST');
 
-            // Pie de foto
             doc.setDrawColor(226, 232, 240);
             doc.line(cellX, y + cellImgH, cellX + cellW, y + cellImgH);
             doc.setFont('helvetica', 'bold');
@@ -3061,7 +3235,6 @@
           }
         }
 
-        // RECEPCIÓN CONFORME Y FIRMA
         if (reportVisibility.reception) {
           ensureSpace(34);
           y += 2;
@@ -3083,7 +3256,6 @@
           doc.setTextColor(71, 85, 105);
           doc.text(obsLines, margin, y + 15.5);
 
-          // Firma a la derecha
           const sigBoxW = 65;
           const sigBoxX = margin + contentW - sigBoxW;
           if (v.reception?.signature) {
@@ -3114,7 +3286,6 @@
       }
     }
 
-    // ==================== BACKUP MODAL ====================
     async function forceCloudPushNow() {
       if (!window.syncAllLocalToCloud) {
         showToast('Módulo de Firebase no disponible', 'error');
@@ -3155,8 +3326,14 @@
       lucide.createIcons();
     }
 
-    function exportFullBackup() {
-      const blob = new Blob([JSON.stringify({ app: 'MantencionPro EDX', exportedAt: new Date().toISOString(), stores: savedStores, visits }, null, 2)], { type: 'application/json' });
+    async function exportFullBackup() {
+      showToast('Preparando respaldo completo con fotos...');
+      const fullVisits = [];
+      for (const v of visits) {
+        const hydrated = await ensureVisitPhotosLoaded({ ...v });
+        fullVisits.push(hydrated);
+      }
+      const blob = new Blob([JSON.stringify({ app: 'MantencionPro EDX', exportedAt: new Date().toISOString(), stores: savedStores, visits: fullVisits }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -3173,7 +3350,13 @@
       reader.onload = async e => {
         try {
           const data = JSON.parse(e.target.result);
-          if (Array.isArray(data.visits)) { visits = data.visits; persistVisits(); }
+          if (Array.isArray(data.visits)) {
+            visits = data.visits;
+            for (const v of visits) {
+              await idbPutVisit(v);
+            }
+            persistVisits();
+          }
           if (Array.isArray(data.stores)) { savedStores = data.stores; localStorage.setItem(STORES_KEY, JSON.stringify(savedStores)); syncStoresUI(); }
           if (window.syncAllLocalToCloud) {
             await window.syncAllLocalToCloud(savedStores, visits);
